@@ -1,8 +1,5 @@
 package robotica.ifms.web;
 
-import robotica.ifms.dao.CoordenadorDAO;
-import robotica.ifms.model.Coordenador;
-
 import java.io.IOException;
 import java.sql.SQLException;
 
@@ -13,10 +10,18 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import robotica.ifms.dao.CoordenadorDAO;
+import robotica.ifms.model.Coordenador;
+
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	private CoordenadorDAO coordenadorDAO = new CoordenadorDAO();
+	private CoordenadorDAO coordenadorDAO;
+
+	@Override
+	public void init() {
+		coordenadorDAO = new CoordenadorDAO();
+	}
 
 	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -27,36 +32,73 @@ public class LoginServlet extends HttpServlet {
 		if ("logout".equals(acao)) {
 			HttpSession session = request.getSession(false);
 			if (session != null) {
-				session.invalidate(); // Destrói a sessão
+				session.invalidate();
 			}
-			response.sendRedirect(request.getContextPath() + "/login");
+			response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+			response.setHeader("Pragma", "no-cache");
+			response.setDateHeader("Expires", 0);
+			response.sendRedirect(request.getContextPath() + "/login?logout=true");
 			return;
 		}
 
-		// Caso contrário, apenas exibe a tela de login
+		String erroParam = request.getParameter("erro");
+		if ("inativo".equals(erroParam)) {
+			request.setAttribute("erro", "login.erro.inativo");
+		} else if ("acesso".equals(erroParam)) {
+			request.setAttribute("erro", "login.erro.acesso");
+		}
+
+		if ("true".equals(request.getParameter("logout"))) {
+			request.setAttribute("mensagemSucesso", "login.msg.logout");
+		}
+
 		request.getRequestDispatcher("/login.jsp").forward(request, response);
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
+		request.setCharacterEncoding("UTF-8");
 		String email = request.getParameter("email");
 		String senha = request.getParameter("senha");
 
+		if (email == null || email.isBlank() || senha == null || senha.isBlank()) {
+			request.setAttribute("erro", "login.erro.obrigatorio");
+			request.getRequestDispatcher("/login.jsp").forward(request, response);
+			return;
+		}
+
 		try {
-			// Valida as credenciais consultando o PostgreSQL através do DAO
-			Coordenador coordenador = coordenadorDAO.fazerLogin(email, senha);
+			Coordenador coordenador = coordenadorDAO.fazerLogin(email.trim(), senha);
 
 			if (coordenador != null) {
-				// Login bem-sucedido: Criação da Sessão HTTP
-				HttpSession session = request.getSession();
+				HttpSession sessaoAntiga = request.getSession(false);
+				Object idiomaAtual = null;
+				Object fmtLocale = null;
+				if (sessaoAntiga != null) {
+					idiomaAtual = sessaoAntiga.getAttribute("currentLocale");
+					fmtLocale = sessaoAntiga.getAttribute("javax.servlet.jsp.jstl.fmt.locale.session");
+					sessaoAntiga.invalidate();
+				}
+
+				HttpSession session = request.getSession(true);
+				if (idiomaAtual != null) {
+					session.setAttribute("currentLocale", idiomaAtual);
+				}
+				if (fmtLocale != null) {
+					session.setAttribute("javax.servlet.jsp.jstl.fmt.locale.session", fmtLocale);
+				}
+				coordenador.setSenhaHash(null);
 				session.setAttribute("coordenadorLogado", coordenador);
 
-				// Redireciona para o painel de gestão/atividades administrativas
 				response.sendRedirect(request.getContextPath() + "/admin/atividades?acao=listar");
 			} else {
-				// Credenciais inválidas: Define mensagem de erro e retorna ao login
-				request.setAttribute("erro", "E-mail ou senha inválidos.");
+				Coordenador existente = coordenadorDAO.buscarPorEmail(email.trim());
+				if (existente != null && !existente.isAtivo()) {
+					request.setAttribute("erro", "login.erro.inativo");
+				} else {
+					request.setAttribute("erro", "login.erro.credenciais");
+				}
 				request.getRequestDispatcher("/login.jsp").forward(request, response);
 			}
 		} catch (SQLException e) {

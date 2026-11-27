@@ -2,20 +2,30 @@
 -- Compatível com PostgreSQL
 
 CREATE TABLE IF NOT EXISTS coordenador (
-    id       BIGSERIAL PRIMARY KEY,
-    nome     VARCHAR(150) NOT NULL,
-    minibio  TEXT,
-    foto     VARCHAR(500),
-    email    VARCHAR(150) UNIQUE,
-    senha    VARCHAR(255)
+    id         BIGSERIAL PRIMARY KEY,
+    nome       VARCHAR(150) NOT NULL,
+    minibio    TEXT,
+    foto       VARCHAR(500),
+    email      VARCHAR(254) NOT NULL,
+    senha_hash VARCHAR(255) NOT NULL,
+    ativo      BOOLEAN NOT NULL DEFAULT TRUE
 );
 
+CREATE UNIQUE INDEX IF NOT EXISTS ux_coordenador_email
+    ON coordenador (lower(btrim(email)));
+
 CREATE TABLE IF NOT EXISTS estudante (
-    id       BIGSERIAL PRIMARY KEY,
-    nome     VARCHAR(150) NOT NULL,
-    minibio  TEXT,
-    foto     VARCHAR(500)
+    id         BIGSERIAL PRIMARY KEY,
+    nome       VARCHAR(150) NOT NULL,
+    minibio    TEXT,
+    foto       VARCHAR(500),
+    email      VARCHAR(254) NOT NULL,
+    senha_hash VARCHAR(255) NOT NULL,
+    ativo      BOOLEAN NOT NULL DEFAULT TRUE
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS ux_estudante_email
+    ON estudante (lower(btrim(email)));
 
 CREATE TABLE IF NOT EXISTS periodo_letivo (
     id        BIGSERIAL PRIMARY KEY,
@@ -60,9 +70,10 @@ CREATE TABLE IF NOT EXISTS conquista (
 );
 
 -- Carga inicial de dados representativos (Memória do Laboratório de Robótica)
-INSERT INTO coordenador (id, nome, minibio, foto, email, senha) VALUES
-(1, 'Fábio Luiz Faria da Silva', 'Docente responsável pela orientação de projetos de ensino, pesquisa e extensão, garantindo a infraestrutura técnica e o suporte pedagógico aos estudantes do IFMS Campus Campo Grande.', 'fabio.jpg', 'fabio.silva@ifms.edu.br', '1234'),
-(2, 'Rodrigo Cardoso', 'Docente responsável pela orientação de projetos de ensino, pesquisa e extensão, garantindo a infraestrutura técnica e o suporte pedagógico aos estudantes do IFMS Campus Campo Grande.', 'rodrigo.jpg', 'rodrigo.cardoso@ifms.edu.br', '1234')
+-- Senha inicial de demonstração (hash BCrypt): 1234
+INSERT INTO coordenador (id, nome, minibio, foto, email, senha_hash, ativo) VALUES
+(1, 'Fábio Luiz Faria da Silva', 'Docente responsável pela orientação de projetos de ensino, pesquisa e extensão, garantindo a infraestrutura técnica e o suporte pedagógico aos estudantes do IFMS Campus Campo Grande.', 'fabio.jpg', 'fabio.silva@ifms.edu.br', '$2a$10$tq/UL8CtyKP5d8gDfxNw9uQnfHlFx07RxVwJolTxCutjo8yGl9J/K', TRUE),
+(2, 'Rodrigo Cardoso', 'Docente responsável pela orientação de projetos de ensino, pesquisa e extensão, garantindo a infraestrutura técnica e o suporte pedagógico aos estudantes do IFMS Campus Campo Grande.', 'rodrigo.jpg', 'rodrigo.cardoso@ifms.edu.br', '$2a$10$tq/UL8CtyKP5d8gDfxNw9uQnfHlFx07RxVwJolTxCutjo8yGl9J/K', TRUE)
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO periodo_letivo (id, ano, semestre) VALUES
@@ -72,8 +83,8 @@ INSERT INTO periodo_letivo (id, ano, semestre) VALUES
     (4, 2026, 2)
     ON CONFLICT (id) DO NOTHING;
 
-INSERT INTO estudante (id, nome, minibio, foto) VALUES
-    (1, 'Lucas Vinicius Rodrigues Xavier', 'Estudante do curso superior de Tecnologia em Sistemas para Internet (TSI).', NULL)
+INSERT INTO estudante (id, nome, minibio, foto, email, senha_hash, ativo) VALUES
+    (1, 'Lucas Vinicius Rodrigues Xavier', 'Estudante do curso superior de Tecnologia em Sistemas para Internet (TSI).', NULL, 'lucas.xavier@estudante.ifms.edu.br', '$2a$10$tq/UL8CtyKP5d8gDfxNw9uQnfHlFx07RxVwJolTxCutjo8yGl9J/K', TRUE)
     ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO atividade (id, titulo, tipo, descricao, data_inicio, data_fim, situacao, coordenador_id) VALUES

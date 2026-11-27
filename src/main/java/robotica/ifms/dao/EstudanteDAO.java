@@ -19,6 +19,8 @@ public class EstudanteDAO {
 
 	private static final String SELECT_ALL = "SELECT id, nome, minibio, foto FROM estudante ORDER BY nome ASC";
 	private static final String SELECT_BY_ID = "SELECT id, nome, minibio, foto FROM estudante WHERE id = ?";
+	private static final String SELECT_BY_EMAIL = "SELECT id, nome, minibio, foto, email, senha_hash, ativo FROM estudante WHERE lower(btrim(email)) = lower(btrim(?))";
+	private static final String UPDATE_SENHA_HASH = "UPDATE estudante SET senha_hash = ? WHERE id = ?";
 	private static final String INSERT = "INSERT INTO estudante (nome, minibio, foto) VALUES (?, ?, ?)";
 	private static final String DELETE = "DELETE FROM estudante WHERE id = ?";
 	private static final String COUNT = "SELECT COUNT(*) FROM estudante";
@@ -78,6 +80,39 @@ public class EstudanteDAO {
 		try (Connection connection = PostgreSQLConnectionFactory.getConnection();
 		     PreparedStatement statement = connection.prepareStatement(DELETE)) {
 			statement.setLong(1, id);
+			statement.executeUpdate();
+		}
+	}
+
+	public Estudante buscarPorEmail(String email) throws SQLException {
+		if (email == null || email.isBlank()) {
+			return null;
+		}
+		try (Connection connection = PostgreSQLConnectionFactory.getConnection();
+		     PreparedStatement statement = connection.prepareStatement(SELECT_BY_EMAIL)) {
+			statement.setString(1, email.trim());
+			try (ResultSet resultSet = statement.executeQuery()) {
+				if (resultSet.next()) {
+					return new Estudante(
+						resultSet.getLong("id"),
+						resultSet.getString("nome"),
+						resultSet.getString("minibio"),
+						resultSet.getString("foto"),
+						resultSet.getString("email"),
+						resultSet.getString("senha_hash"),
+						resultSet.getBoolean("ativo")
+					);
+				}
+			}
+		}
+		return null;
+	}
+
+	public void atualizarSenhaHash(Long id, String novoSenhaHash) throws SQLException {
+		try (Connection connection = PostgreSQLConnectionFactory.getConnection();
+		     PreparedStatement statement = connection.prepareStatement(UPDATE_SENHA_HASH)) {
+			statement.setString(1, novoSenhaHash);
+			statement.setLong(2, id);
 			statement.executeUpdate();
 		}
 	}

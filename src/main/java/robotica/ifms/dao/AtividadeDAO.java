@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import robotica.ifms.config.PostgreSQLConnectionFactory;
 import robotica.ifms.model.Atividade;
@@ -20,21 +22,30 @@ import robotica.ifms.model.PeriodoLetivo;
 
 public class AtividadeDAO {
 
+	private static final Logger LOGGER = Logger.getLogger(AtividadeDAO.class.getName());
+
 	private static final String SELECT_BASE =
 			"SELECT a.id, a.titulo, a.tipo, a.descricao, a.data_inicio, a.data_fim, a.situacao, " +
 					"c.id AS coord_id, c.nome AS coord_nome, c.minibio AS coord_minibio, c.foto AS coord_foto, " +
-					"c.email AS coord_email, c.senha AS coord_senha, " +
+					"c.email AS coord_email, c.ativo AS coord_ativo, " +
 					"p.id AS per_id, p.ano AS per_ano, p.semestre AS per_semestre " +
 					"FROM atividade a " +
 					"LEFT JOIN coordenador c ON a.coordenador_id = c.id " +
 					"LEFT JOIN atividade_periodo ap ON a.id = ap.atividade_id " +
 					"LEFT JOIN periodo_letivo p ON ap.periodo_id = p.id ";
 
-	private static final String INSERT = 
+	private static final String INSERT =
 		"INSERT INTO atividade (titulo, tipo, descricao, data_inicio, data_fim, situacao, coordenador_id) " +
 		"VALUES (?, ?, ?, ?, ?, ?, ?)";
 
-	private static final String INSERT_ATIVIDADE_PERIODO = 
+	private static final String UPDATE =
+		"UPDATE atividade SET titulo = ?, tipo = ?, descricao = ?, data_inicio = ?, data_fim = ?, situacao = ?, coordenador_id = ? " +
+		"WHERE id = ?";
+
+	private static final String DELETE_ATIVIDADE_PERIODOS =
+		"DELETE FROM atividade_periodo WHERE atividade_id = ?";
+
+	private static final String INSERT_ATIVIDADE_PERIODO =
 		"INSERT INTO atividade_periodo (atividade_id, periodo_id) VALUES (?, ?) ON CONFLICT DO NOTHING";
 
 	private static final String DELETE = "DELETE FROM atividade WHERE id = ?";
@@ -46,7 +57,7 @@ public class AtividadeDAO {
 	}
 
 	public List<Atividade> listarPorPeriodo(Long periodoId) throws SQLException {
-		String sql = SELECT_BASE + 
+		String sql = SELECT_BASE +
 			"WHERE a.id IN (SELECT ap2.atividade_id FROM atividade_periodo ap2 WHERE ap2.periodo_id = ?) " +
 			"ORDER BY a.data_inicio DESC, a.id DESC, p.ano DESC, p.semestre DESC";
 		return carregarAtividades(sql, periodoId);
@@ -114,6 +125,74 @@ public class AtividadeDAO {
 		return atividade;
 	}
 
+	public void atualizar(Atividade atividade, List<Long> periodosIds) throws SQLException {
+		atualizar(atividade, periodosIds, false);
+	}
+
+	public void atualizar(Atividade atividade, List<Long> periodosIds, boolean simularFalhaVinculos) throws SQLException {
+		try (Connection connection = PostgreSQLConnectionFactory.getConnection()) {
+			connection.setAutoCommit(false);
+			LOGGER.log(Level.INFO, "[TRANSACAO JDBC] BEGIN atualizacao atomica da atividade ID={0}", atividade.getId());
+			try {
+				try (PreparedStatement stmtUpdate = connection.prepareStatement(UPDATE)) {
+					stmtUpdate.setString(1, atividade.getTitulo());
+					stmtUpdate.setString(2, atividade.getTipo());
+					stmtUpdate.setString(3, atividade.getDescricao());
+					stmtUpdate.setDate(4, atividade.getDataInicio() != null ? Date.valueOf(atividade.getDataInicio()) : null);
+					stmtUpdate.setDate(5, atividade.getDataFim() != null ? Date.valueOf(atividade.getDataFim()) : null);
+					stmtUpdate.setString(6, atividade.getSituacao());
+					stmtUpdate.setLong(7, atividade.getCoordenador() != null ? atividade.getCoordenador().getId() : 1L);
+					stmtUpdate.setLong(8, atividade.getId());
+					int linhasAfetadas = stmtUpdate.executeUpdate();
+					if (linhasAfetadas == 0) {
+						throw new SQLException("Atividade não encontrada para atualização: ID=" + atividade.getId());
+					}
+				}
+				LOGGER.log(Level.INFO, "[TRANSACAO JDBC] UPDATE atividade executado (aguardando commit) para ID={0}", atividade.getId());
+
+				try (PreparedStatement stmtDeletePeriodos = connection.prepareStatement(DELETE_ATIVIDADE_PERIODOS)) {
+					stmtDeletePeriodos.setLong(1, atividade.getId());
+					stmtDeletePeriodos.executeUpdate();
+				}
+				LOGGER.log(Level.INFO, "[TRANSACAO JDBC] DELETE atividade_periodo executado para ID={0}", atividade.getId());
+
+				if (simularFalhaVinculos) {
+					LOGGER.log(Level.WARNING, "[TRANSACAO JDBC] Simulando falha de chave estrangeira em atividade_periodo para demonstrar ROLLBACK (ID={0})", atividade.getId());
+					try (PreparedStatement stmtFalha = connection.prepareStatement(INSERT_ATIVIDADE_PERIODO)) {
+						stmtFalha.setLong(1, atividade.getId());
+						stmtFalha.setLong(2, -1L);
+						stmtFalha.executeUpdate();
+					}
+				}
+
+				if (periodosIds != null && !periodosIds.isEmpty()) {
+					try (PreparedStatement stmtPer = connection.prepareStatement(INSERT_ATIVIDADE_PERIODO)) {
+						for (Long perId : periodosIds) {
+							stmtPer.setLong(1, atividade.getId());
+							stmtPer.setLong(2, perId);
+							stmtPer.addBatch();
+						}
+						stmtPer.executeBatch();
+					}
+				}
+
+				connection.commit();
+				LOGGER.log(Level.INFO, "[TRANSACAO JDBC] COMMIT concluido com sucesso para atividade ID={0}", atividade.getId());
+			} catch (SQLException e) {
+				try {
+					connection.rollback();
+					LOGGER.log(Level.WARNING, "[TRANSACAO JDBC] ROLLBACK executado para atividade ID={0}. Estado anterior preservado. Erro: {1}",
+							new Object[] { atividade.getId(), e.getMessage() });
+				} catch (SQLException rollbackEx) {
+					e.addSuppressed(rollbackEx);
+				}
+				throw e;
+			} finally {
+				connection.setAutoCommit(true);
+			}
+		}
+	}
+
 	public void excluir(Long id) throws SQLException {
 		try (Connection connection = PostgreSQLConnectionFactory.getConnection();
 		     PreparedStatement statement = connection.prepareStatement(DELETE)) {
@@ -168,7 +247,8 @@ public class AtividadeDAO {
 								rs.getString("coord_minibio"),
 								rs.getString("coord_foto"),
 								rs.getString("coord_email"),
-								rs.getString("coord_senha")
+								null,
+								rs.getBoolean("coord_ativo")
 							);
 							atividade.setCoordenador(c);
 						}
@@ -193,7 +273,7 @@ public class AtividadeDAO {
 	}
 
 	private void carregarParticipantes(Atividade atividade) throws SQLException {
-		String sql = 
+		String sql =
 			"SELECT p.funcao, p.descricao_contribuicao, " +
 			"e.id AS est_id, e.nome AS est_nome, e.minibio AS est_minibio, e.foto AS est_foto " +
 			"FROM participacao p " +

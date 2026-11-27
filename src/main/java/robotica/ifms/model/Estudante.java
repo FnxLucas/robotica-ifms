@@ -9,6 +9,9 @@ public class Estudante {
 	private String nome;
 	private String minibio;
 	private String foto;
+	private String email;
+	private String senhaHash;
+	private boolean ativo = true;
 	private List<Participacao> participacoes = new ArrayList<>();
 
 	public Estudante() {
@@ -19,6 +22,16 @@ public class Estudante {
 		this.nome = nome;
 		this.minibio = minibio;
 		this.foto = foto;
+	}
+
+	public Estudante(Long id, String nome, String minibio, String foto, String email, String senhaHash, boolean ativo) {
+		this.id = id;
+		this.nome = nome;
+		this.minibio = minibio;
+		this.foto = foto;
+		this.email = email;
+		this.senhaHash = senhaHash;
+		this.ativo = ativo;
 	}
 
 	public Long getId() {
@@ -51,6 +64,30 @@ public class Estudante {
 
 	public void setFoto(String foto) {
 		this.foto = foto;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getSenhaHash() {
+		return senhaHash;
+	}
+
+	public void setSenhaHash(String senhaHash) {
+		this.senhaHash = senhaHash;
+	}
+
+	public boolean isAtivo() {
+		return ativo;
+	}
+
+	public void setAtivo(boolean ativo) {
+		this.ativo = ativo;
 	}
 
 	public List<Participacao> getParticipacoes() {

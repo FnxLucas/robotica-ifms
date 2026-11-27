@@ -62,7 +62,7 @@
                                 <c:when test="${not empty sessionScope.coordenadorLogado}">
                                    <!-- Botão de Gestão Vermelho IFMS + Opções de Admin -->
                                    <div class="btn-group">
-                                      <a href="${pageContext.request.contextPath}/gestao.jsp" class="btn-portal-danger py-2 px-3 fw-bold text-decoration-none" style="border-radius: 8px 0 0 8px; background-color: var(--color-danger-dark); box-shadow: 0 2px 8px rgba(183, 54, 54, 0.3); color: white;">
+                                      <a href="${pageContext.request.contextPath}/admin/atividades?acao=listar" class="btn-portal-danger py-2 px-3 fw-bold text-decoration-none" style="border-radius: 8px 0 0 8px; background-color: var(--color-danger-dark); box-shadow: 0 2px 8px rgba(183, 54, 54, 0.3); color: white;">
                                          <i class="fa-solid fa-lock-open fa-sm"></i>
                                          <span><fmt:message key="nav.admin" /></span>
                                       </a>
@@ -70,6 +70,17 @@
                                          <span class="visually-hidden">Toggle Dropdown</span>
                                       </button>
                                       <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="border-radius: var(--radius-md); font-size: 13px;">
+                                         <li class="dropdown-header small text-muted">
+                                            <i class="fa-solid fa-user-shield me-1 text-success"></i>
+                                            <c:out value="${sessionScope.coordenadorLogado.nome}" />
+                                         </li>
+                                         <li><hr class="dropdown-divider"></li>
+                                         <li>
+                                            <a class="dropdown-item py-2" href="${pageContext.request.contextPath}/admin/coordenadores?acao=listar">
+                                               <i class="fa-solid fa-user-tie me-2 text-info"></i>
+                                               <fmt:message key="nav.admin.coordenadores" />
+                                            </a>
+                                         </li>
                                          <li>
                                             <a class="dropdown-item py-2" href="${pageContext.request.contextPath}/admin/estudantes?acao=listar">
                                                <i class="fa-solid fa-users me-2 text-primary"></i>
@@ -92,7 +103,8 @@
                                          <!-- Botão de Sair do Sistema -->
                                          <li>
                                             <a class="dropdown-item py-2 text-danger fw-bold" href="${pageContext.request.contextPath}/login?acao=logout">
-                                               <i class="fa-solid fa-right-from-bracket me-2"></i> Sair do Sistema
+                                               <i class="fa-solid fa-right-from-bracket me-2"></i>
+                                               <fmt:message key="nav.admin.sair" />
                                             </a>
                                          </li>
                                       </ul>

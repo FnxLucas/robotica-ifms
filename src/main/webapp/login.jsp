@@ -40,6 +40,14 @@
 			</div>
 		</c:if>
 
+		<!-- Mensagem de Sucesso (ex: logout) -->
+		<c:if test="${not empty mensagemSucesso}">
+			<div class="alert alert-success py-2 small mb-3 text-start" role="alert">
+				<i class="fa-solid fa-circle-check me-1"></i>
+				<fmt:message key="${mensagemSucesso}" />
+			</div>
+		</c:if>
+
 		<!-- Formulário de Autenticação (Figma #1012:687) -->
         <form action="${pageContext.request.contextPath}/login" method="post" class="text-start">
             <!-- Campo: E-mail Institucional -->
@@ -76,6 +84,14 @@
                <span><fmt:message key="login.btn.entrar" /></span>
             </button>
         </form>
+
+		<!-- Acesso à página unificada de gerenciamento de senhas -->
+		<div class="pt-2 pb-2 border-bottom mb-2">
+			<a href="${pageContext.request.contextPath}/alterar-senha" class="text-decoration-none small fw-semibold d-inline-flex align-items-center gap-1" style="color: var(--color-primary-dark);">
+				<i class="fa-solid fa-key fa-xs"></i>
+				<span><fmt:message key="login.link.senhas" /></span>
+			</a>
+		</div>
 
 		<!-- Link de Retorno à Home (Figma #1012:708) -->
 		<div class="pt-2">
