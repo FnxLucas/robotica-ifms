@@ -16,6 +16,7 @@ public class Atividade {
 	private String situacao;
 	private Coordenador coordenador;
 	private List<PeriodoLetivo> periodos = new ArrayList<>();
+	private List<Conquista> conquistas = new ArrayList<>();
 	private List<Participacao> participacoes = new ArrayList<>();
 
 	public Atividade() {
@@ -110,6 +111,14 @@ public class Atividade {
 
 	public void setParticipacoes(List<Participacao> participacoes) {
 		this.participacoes = participacoes != null ? participacoes : new ArrayList<>();
+	}
+
+	public List<Conquista> getConquistas() {
+		return conquistas;
+	}
+
+	public void setConquistas(List<Conquista> conquistas) {
+		this.conquistas = conquistas;
 	}
 
 	public String getPeriodosFormatados() {

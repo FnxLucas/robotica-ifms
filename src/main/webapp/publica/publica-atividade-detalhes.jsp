@@ -185,6 +185,29 @@
 					</c:otherwise>
 				</c:choose>
 			</div>
+			<section class="mt-5" aria-labelledby="titulo-conquistas">
+				<h2 id="titulo-conquistas" class="fw-bold"><fmt:message key="nav.conquistas" /></h2>
+				<c:choose>
+					<c:when test="${empty atividade.conquistas}">
+						<p class="text-muted"><fmt:message key="atividade.conquistas.vazio" /></p>
+					</c:when>
+					<c:otherwise>
+						<div class="row g-3">
+							<c:forEach var="conquista" items="${atividade.conquistas}">
+								<div class="col-md-6">
+									<article class="card-portal p-3 h-100">
+										<h3 class="h5"><c:out value="${conquista.titulo}" /></h3>
+										<c:if test="${not empty conquista.data}">
+											<time class="text-muted" datetime="${conquista.data}">${conquista.data}</time>
+										</c:if>
+										<p class="mb-0"><c:out value="${conquista.descricao}" /></p>
+									</article>
+								</div>
+							</c:forEach>
+						</div>
+					</c:otherwise>
+				</c:choose>
+			</section>
 		</div>
 	</main>
 

@@ -79,6 +79,7 @@ public class AtividadeDAO {
 		}
 		Atividade atividade = lista.get(0);
 		carregarParticipantes(atividade);
+		atividade.setConquistas(new ConquistaDAO().listarPorAtividade(id));
 		return atividade;
 	}
 

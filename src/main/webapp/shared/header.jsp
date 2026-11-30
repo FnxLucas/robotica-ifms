@@ -99,6 +99,12 @@
                                                <fmt:message key="nav.admin.participacoes" />
                                             </a>
                                          </li>
+                                         <li>
+                                            <a class="dropdown-item py-2" href="${pageContext.request.contextPath}/admin/conquistas">
+                                               <i class="fa-solid fa-trophy me-2 text-warning"></i>
+                                               <fmt:message key="nav.conquistas" />
+                                            </a>
+                                         </li>
                                          <li><hr class="dropdown-divider"></li>
                                          <!-- Botão de Sair do Sistema -->
                                          <li>

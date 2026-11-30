@@ -59,7 +59,7 @@
 								<th><fmt:message key="admin.participacoes.tabela.atividade" /></th>
 								<th><fmt:message key="admin.participacoes.tabela.funcao" /></th>
 								<th><fmt:message key="admin.participacoes.tabela.contribuicao" /></th>
-								<th class="text-end" style="width: 120px;"><fmt:message key="admin.participacoes.tabela.acoes" /></th>
+								<th class="text-end" style="width: 220px;"><fmt:message key="admin.participacoes.tabela.acoes" /></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -99,6 +99,9 @@
 												<c:out value="${part.descricaoContribuicao}" />
 											</td>
 											<td class="text-end">
+												<a class="btn-portal-outline" href="${pageContext.request.contextPath}/admin/participacoes?acao=editar&amp;estudanteId=${part.estudante.id}&amp;atividadeId=${part.atividade.id}">
+													<fmt:message key="btn.editar" />
+												</a>
 												<a class="btn-portal-danger" 
 												   href="${pageContext.request.contextPath}/admin/participacoes?acao=apagar&estudanteId=${part.estudante.id}&atividadeId=${part.atividade.id}"
 												   onclick="return confirm('<fmt:message key="admin.participacoes.confirmar.excluir" />');">
