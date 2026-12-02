@@ -8,16 +8,8 @@
 <!DOCTYPE html>
 <html lang="${sessionScope.currentLocale != null ? sessionScope.currentLocale : 'pt-BR'}">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<jsp:include page="/shared/head.jsp" />
 	<title><fmt:message key="${tituloForm}" /> — <fmt:message key="app.nome" /></title>
-
-	<!-- Bootstrap & Ícones -->
-	<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/bootstrap-5.1.3-dist/css/bootstrap.min.css">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-	<!-- Tokens CSS (Figma portal-robo) -->
-	<link rel="stylesheet" href="${pageContext.request.contextPath}/css/tokens.css">
 </head>
 <body>
 

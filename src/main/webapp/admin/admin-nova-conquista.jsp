@@ -9,7 +9,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title><fmt:message key="nav.conquistas" /> — <fmt:message key="app.nome" /></title>
 	<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/bootstrap-5.1.3-dist/css/bootstrap.min.css">
-	<link rel="stylesheet" href="${pageContext.request.contextPath}/css/tokens.css">
+	<link rel="stylesheet" href="${pageContext.request.contextPath}/css/tokens.css?v=20261202">
 </head>
 <body>
 	<jsp:include page="/shared/header.jsp">

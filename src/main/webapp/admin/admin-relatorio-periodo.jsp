@@ -1,20 +1,13 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn"%>
 
 <!DOCTYPE html>
-<html lang="${sessionScope.currentLocale != null ? sessionScope.currentLocale : 'pt-BR'}">
+<html lang="${fn:replace(sessionScope.currentLocale != null ? sessionScope.currentLocale : 'pt-BR', '_', '-')}">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<jsp:include page="/shared/head.jsp" />
 	<title><fmt:message key="admin.relatorio.titulo" /> — <fmt:message key="app.nome" /></title>
-
-	<!-- Bootstrap & Ícones -->
-	<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/bootstrap-5.1.3-dist/css/bootstrap.min.css">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-	<!-- Tokens CSS (Figma portal-robo) -->
-	<link rel="stylesheet" href="${pageContext.request.contextPath}/css/tokens.css">
 </head>
 <body>
 
@@ -22,45 +15,36 @@
 		<jsp:param name="pagina" value="admin" />
 	</jsp:include>
 
-	<main class="main-content py-5">
+	<main id="main-content" class="main-content py-5">
 		<div class="container">
-			<!-- Cabeçalho Administrativo -->
-			<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+			<div class="d-flex justify-content-between align-items-end flex-wrap gap-3 pb-3 mb-4" style="border-bottom: 2px solid var(--ink-primary);">
 				<div>
-					<span class="badge-portal badge-tipo mb-1">
-						<i class="fa-solid fa-lock-open me-1"></i>
-						<fmt:message key="admin.badge.gestao" />
-					</span>
-					<h2 class="fw-bold m-0" style="color: var(--color-secondary);">
-						<i class="fa-solid fa-file-lines me-2 text-primary"></i>
+					<h1 class="mb-1" style="font-size: var(--text-h1); font-weight: 800;">
 						<fmt:message key="admin.relatorio.titulo" />
-					</h2>
-					<p class="text-secondary small mb-0 mt-1">
+					</h1>
+					<p class="small mb-0" style="color: var(--ink-secondary);">
 						<fmt:message key="admin.relatorio.subtitulo" />
 					</p>
 				</div>
-				<a href="${pageContext.request.contextPath}/admin/atividades?acao=listar" class="btn-portal-outline text-decoration-none">
-					<i class="fa-solid fa-list-check"></i>
+				<a href="${pageContext.request.contextPath}/admin/atividades?acao=listar" class="lab-btn lab-btn-outline lab-btn-sm">
 					<fmt:message key="nav.admin.atividades" />
 				</a>
 			</div>
 
-			<!-- Mensagem de Erro -->
 			<c:if test="${not empty mensagemErro}">
-				<div class="alert-portal alert-portal-danger mb-4">
-					<i class="fa-solid fa-triangle-exclamation fa-lg"></i>
+				<div class="lab-alert lab-alert-danger mb-4" role="alert">
+					<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
 					<span><fmt:message key="${mensagemErro}" /></span>
 				</div>
 			</c:if>
 
-			<!-- Filtro por Ano e Semestre -->
-			<div class="card-portal p-4 mb-4">
+			<section class="lab-spec-sheet mb-4" aria-label="<fmt:message key='admin.relatorio.titulo' />">
 				<form action="${pageContext.request.contextPath}/admin/relatorio-periodo" method="get" class="row g-3 align-items-end">
 					<div class="col-md-4">
-						<label for="ano" class="form-label-portal">
+						<label for="ano" class="lab-form-label">
 							<fmt:message key="admin.relatorio.filtro.ano" /> *
 						</label>
-						<select class="form-select-portal" id="ano" name="ano" required>
+						<select class="lab-select" id="ano" name="ano" required>
 							<c:forEach var="a" items="${anosDisponiveis}">
 								<option value="${a}" ${anoSelecionado == a ? 'selected' : ''}><c:out value="${a}" /></option>
 							</c:forEach>
@@ -68,10 +52,10 @@
 					</div>
 
 					<div class="col-md-4">
-						<label for="semestre" class="form-label-portal">
+						<label for="semestre" class="lab-form-label">
 							<fmt:message key="admin.relatorio.filtro.semestre" /> *
 						</label>
-						<select class="form-select-portal" id="semestre" name="semestre" required>
+						<select class="lab-select" id="semestre" name="semestre" required>
 							<option value="1" ${semestreSelecionado == 1 ? 'selected' : ''}>
 								<fmt:message key="admin.relatorio.semestre.1" />
 							</option>
@@ -82,78 +66,58 @@
 					</div>
 
 					<div class="col-md-4">
-						<button type="submit" class="btn-portal-primary w-100 justify-content-center">
-							<i class="fa-solid fa-magnifying-glass-chart"></i>
+						<button type="submit" class="lab-btn lab-btn-primary w-100">
 							<fmt:message key="admin.relatorio.btn.gerar" />
 						</button>
 					</div>
 				</form>
 
-				<!-- Atalhos rápidos dos períodos cadastrados -->
 				<c:if test="${not empty periodos}">
-					<div class="mt-3 pt-3 border-top d-flex align-items-center flex-wrap gap-2">
-						<span class="small text-muted fw-semibold me-1">
-							<i class="fa-solid fa-calendar-days me-1"></i>
+					<div class="mt-3 pt-3 d-flex align-items-center flex-wrap gap-2" style="border-top: 1px solid var(--surface-rule);">
+						<span class="small fw-semibold me-1" style="color: var(--ink-muted);">
 							<fmt:message key="admin.relatorio.periodos_cadastrados" />:
 						</span>
 						<c:forEach var="p" items="${periodos}">
+							<c:set var="periodoAtivo" value="${anoSelecionado == p.ano && semestreSelecionado == p.semestre}" />
 							<a href="${pageContext.request.contextPath}/admin/relatorio-periodo?ano=${p.ano}&amp;semestre=${p.semestre}"
-							   class="text-decoration-none badge-periodo ${anoSelecionado == p.ano && semestreSelecionado == p.semestre ? 'bg-success text-white border-success' : ''}">
+							   class="text-decoration-none lab-stamp lab-stamp-period"
+							   style="${periodoAtivo ? 'background-color: var(--ifms-green); color: var(--ink-inverse); border-color: var(--ifms-green);' : ''}">
 								<c:out value="${p.rotulo}" />
 							</a>
 						</c:forEach>
 					</div>
 				</c:if>
-			</div>
+			</section>
 
-			<!-- Resumo do Período Selecionado -->
 			<c:if test="${not empty periodoRotulo}">
-				<div class="row g-3 mb-4">
-					<div class="col-md-4">
-						<div class="card-portal p-3 d-flex align-items-center gap-3">
-							<div class="stat-icon green" style="width: 44px; height: 44px; font-size: 18px;">
-								<i class="fa-solid fa-diagram-project"></i>
-							</div>
-							<div>
-								<div class="small text-muted"><fmt:message key="admin.relatorio.resumo.atividades" /> (<c:out value="${periodoRotulo}" />)</div>
-								<div class="h4 fw-bold mb-0" style="color: var(--color-secondary);"><c:out value="${totalAtividades}" /></div>
-							</div>
+				<section class="mb-4" style="background-color: var(--surface-sheet); border: 1px solid var(--surface-rule); padding: 0.5rem 1.5rem;">
+					<div class="lab-register-grid">
+						<div class="lab-register-cell">
+							<span class="lab-register-label">
+								<fmt:message key="admin.relatorio.resumo.atividades" />
+								(<span class="lab-mono"><c:out value="${periodoRotulo}" /></span>)
+							</span>
+							<span class="lab-register-value"><c:out value="${totalAtividades}" /></span>
+						</div>
+						<div class="lab-register-cell">
+							<span class="lab-register-label"><fmt:message key="admin.relatorio.resumo.participacoes" /></span>
+							<span class="lab-register-value"><c:out value="${totalParticipacoes}" /></span>
+						</div>
+						<div class="lab-register-cell">
+							<span class="lab-register-label"><fmt:message key="admin.relatorio.resumo.conquistas" /></span>
+							<span class="lab-register-value"><c:out value="${totalConquistas}" /></span>
 						</div>
 					</div>
-					<div class="col-md-4">
-						<div class="card-portal p-3 d-flex align-items-center gap-3">
-							<div class="stat-icon blue" style="width: 44px; height: 44px; font-size: 18px;">
-								<i class="fa-solid fa-users"></i>
-							</div>
-							<div>
-								<div class="small text-muted"><fmt:message key="admin.relatorio.resumo.participacoes" /></div>
-								<div class="h4 fw-bold mb-0" style="color: var(--color-secondary);"><c:out value="${totalParticipacoes}" /></div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-4">
-						<div class="card-portal p-3 d-flex align-items-center gap-3">
-							<div class="stat-icon orange" style="width: 44px; height: 44px; font-size: 18px;">
-								<i class="fa-solid fa-trophy"></i>
-							</div>
-							<div>
-								<div class="small text-muted"><fmt:message key="admin.relatorio.resumo.conquistas" /></div>
-								<div class="h4 fw-bold mb-0" style="color: var(--color-secondary);"><c:out value="${totalConquistas}" /></div>
-							</div>
-						</div>
-					</div>
-				</div>
+				</section>
 			</c:if>
 
-			<!-- Resultado Consolidado -->
 			<c:choose>
 				<c:when test="${empty listaAtividades}">
-					<div class="card-portal p-5 text-center">
-						<i class="fa-solid fa-folder-open fa-3x text-muted mb-3"></i>
-						<h4 class="fw-bold mb-2" style="color: var(--color-secondary);">
+					<div class="lab-empty">
+						<h2 class="h5 fw-bold mb-2">
 							<fmt:message key="admin.relatorio.sem_atividades.titulo" />
-						</h4>
-						<p class="text-secondary mb-0">
+						</h2>
+						<p class="mb-0">
 							<fmt:message key="admin.relatorio.sem_atividades" />
 						</p>
 					</div>
@@ -161,27 +125,25 @@
 				<c:otherwise>
 					<div class="d-flex flex-column gap-4">
 						<c:forEach var="ativ" items="${listaAtividades}">
-							<article class="card-portal p-4">
-								<!-- Cabeçalho da Atividade -->
-								<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 pb-3 mb-3 border-bottom">
+							<article class="lab-spec-sheet">
+								<div class="d-flex justify-content-between align-items-start flex-wrap gap-3 pb-3 mb-4" style="border-bottom: 1px solid var(--surface-rule);">
 									<div>
-										<div class="d-flex align-items-center flex-wrap gap-2 mb-1">
-											<span class="badge-portal badge-tipo">
+										<h2 class="h4 fw-bold mb-2">
+											<a href="${pageContext.request.contextPath}/atividade-detalhes?id=${ativ.id}" class="text-decoration-none" style="color: var(--ink-primary);">
+												<c:out value="${ativ.titulo}" />
+											</a>
+										</h2>
+										<div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+											<span class="lab-stamp lab-stamp-type">
 												<c:out value="${ativ.tipo}" />
 											</span>
-											<span class="badge-portal ${ativ.situacao == 'Concluída' ? 'badge-situacao-concluida' : (ativ.situacao == 'Em andamento' ? 'badge-situacao-andamento' : 'badge-situacao-planejada')}">
+											<span class="lab-stamp ${ativ.situacao == 'Concluída' ? 'lab-stamp-concluida' : (ativ.situacao == 'Em andamento' ? 'lab-stamp-andamento' : 'lab-stamp-planejada')}">
 												<c:out value="${ativ.situacao}" />
 											</span>
 										</div>
-										<h3 class="h4 fw-bold mb-1" style="color: var(--color-secondary);">
-											<a href="${pageContext.request.contextPath}/atividade-detalhes?id=${ativ.id}" class="text-decoration-none" style="color: inherit;">
-												<c:out value="${ativ.titulo}" />
-											</a>
-										</h3>
-										<div class="small text-secondary d-flex flex-wrap gap-3">
+										<div class="small d-flex flex-wrap gap-3" style="color: var(--ink-secondary);">
 											<span>
-												<i class="fa-solid fa-user-tie me-1 text-info"></i>
-												<strong><fmt:message key="admin.relatorio.coordenador" />:</strong>
+												<strong style="color: var(--ink-primary);"><fmt:message key="admin.relatorio.coordenador" />:</strong>
 												<c:choose>
 													<c:when test="${not empty ativ.coordenador}">
 														<c:out value="${ativ.coordenador.nome}" />
@@ -190,103 +152,96 @@
 												</c:choose>
 											</span>
 											<span>
-												<i class="fa-regular fa-calendar me-1 text-success"></i>
-												<strong><fmt:message key="detalhes.datas" />:</strong>
-												<c:out value="${ativ.dataInicio}" />
-												<c:if test="${not empty ativ.dataFim}">
-													— <c:out value="${ativ.dataFim}" />
-												</c:if>
+												<strong style="color: var(--ink-primary);"><fmt:message key="detalhes.datas" />:</strong>
+												<span class="lab-mono">
+													<c:out value="${ativ.dataInicio}" />
+													<c:if test="${not empty ativ.dataFim}">
+														&nbsp;→&nbsp;<c:out value="${ativ.dataFim}" />
+													</c:if>
+												</span>
 											</span>
 										</div>
 									</div>
-									<a href="${pageContext.request.contextPath}/atividade-detalhes?id=${ativ.id}" class="btn-portal-outline text-decoration-none py-1 px-2 small">
-										<i class="fa-solid fa-eye"></i>
+									<a href="${pageContext.request.contextPath}/atividade-detalhes?id=${ativ.id}" class="lab-btn lab-btn-outline lab-btn-sm">
 										<fmt:message key="btn.detalhes" />
 									</a>
 								</div>
 
-								<!-- Estudantes Vinculados -->
 								<div class="mb-4">
-									<h5 class="fw-bold mb-2 d-flex align-items-center gap-2" style="color: var(--color-secondary);">
-										<i class="fa-solid fa-people-group text-primary"></i>
-										<span><fmt:message key="admin.relatorio.secao.estudantes" /></span>
-									</h5>
+									<h3 class="h6 fw-bold mb-2">
+										<fmt:message key="admin.relatorio.secao.estudantes" />
+									</h3>
 									<c:choose>
 										<c:when test="${empty ativ.participacoes}">
-											<div class="p-3 rounded bg-light border text-muted small">
-												<i class="fa-solid fa-user-slash me-2"></i>
+											<p class="small mb-0 py-2" style="color: var(--ink-muted); border-top: 1px solid var(--surface-rule);">
 												<fmt:message key="admin.relatorio.sem_estudantes" />
-											</div>
+											</p>
 										</c:when>
 										<c:otherwise>
-											<div class="table-responsive border rounded">
-												<table class="table-portal mb-0">
-													<thead>
-														<tr>
-															<th><fmt:message key="detalhes.tabela.estudante" /></th>
-															<th><fmt:message key="detalhes.tabela.funcao" /></th>
-															<th><fmt:message key="detalhes.tabela.contribuicao" /></th>
-														</tr>
-													</thead>
-													<tbody>
-														<c:forEach var="part" items="${ativ.participacoes}">
+											<div class="lab-table-wrap">
+												<div class="table-responsive">
+													<table class="lab-table">
+														<thead>
 															<tr>
-																<td>
-																	<strong class="text-dark"><c:out value="${part.estudante.nome}" /></strong>
-																	<c:if test="${not part.estudante.ativo}">
-																		<span class="badge-portal ms-1" style="background-color: var(--color-danger-subtle); color: var(--color-danger-dark); font-size: 11px;">
-																			<fmt:message key="status.inativo" />
-																		</span>
-																	</c:if>
-																</td>
-																<td>
-																	<span class="badge bg-light text-dark border">
-																		<c:out value="${part.funcao}" default="—" />
-																	</span>
-																</td>
-																<td class="small text-secondary">
-																	<c:out value="${part.descricaoContribuicao}" default="—" />
-																</td>
+																<th><fmt:message key="detalhes.tabela.estudante" /></th>
+																<th><fmt:message key="detalhes.tabela.funcao" /></th>
+																<th><fmt:message key="detalhes.tabela.contribuicao" /></th>
 															</tr>
-														</c:forEach>
-													</tbody>
-												</table>
+														</thead>
+														<tbody>
+															<c:forEach var="part" items="${ativ.participacoes}">
+																<tr>
+																	<td>
+																		<strong><c:out value="${part.estudante.nome}" /></strong>
+																		<c:if test="${not part.estudante.ativo}">
+																			<span class="lab-stamp ms-1" style="background-color: var(--ifms-red-tint); color: var(--ifms-red-deep);">
+																				<fmt:message key="status.inativo" />
+																			</span>
+																		</c:if>
+																	</td>
+																	<td>
+																		<span class="lab-stamp lab-stamp-type">
+																			<c:out value="${part.funcao}" default="—" />
+																		</span>
+																	</td>
+																	<td style="color: var(--ink-secondary);">
+																		<c:out value="${part.descricaoContribuicao}" default="—" />
+																	</td>
+																</tr>
+															</c:forEach>
+														</tbody>
+													</table>
+												</div>
 											</div>
 										</c:otherwise>
 									</c:choose>
 								</div>
 
-								<!-- Conquistas Registradas -->
 								<div>
-									<h5 class="fw-bold mb-2 d-flex align-items-center gap-2" style="color: var(--color-secondary);">
-										<i class="fa-solid fa-trophy text-warning"></i>
-										<span><fmt:message key="admin.relatorio.secao.conquistas" /></span>
-									</h5>
+									<h3 class="h6 fw-bold mb-2">
+										<fmt:message key="admin.relatorio.secao.conquistas" />
+									</h3>
 									<c:choose>
 										<c:when test="${empty ativ.conquistas}">
-											<div class="p-3 rounded bg-light border text-muted small">
-												<i class="fa-regular fa-star me-2"></i>
+											<p class="small mb-0 py-2" style="color: var(--ink-muted); border-top: 1px solid var(--surface-rule);">
 												<fmt:message key="admin.relatorio.sem_conquistas" />
-											</div>
+											</p>
 										</c:when>
 										<c:otherwise>
-											<div class="row g-3">
+											<div style="border-top: 1px solid var(--surface-rule);">
 												<c:forEach var="conq" items="${ativ.conquistas}">
-													<div class="col-md-6">
-														<div class="p-3 rounded bg-light border h-100">
-															<div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-																<strong class="text-dark"><c:out value="${conq.titulo}" /></strong>
-																<c:if test="${not empty conq.data}">
-																	<span class="badge bg-white text-secondary border small">
-																		<i class="fa-regular fa-calendar me-1"></i>
-																		<c:out value="${conq.data}" />
-																	</span>
-																</c:if>
-															</div>
-															<c:if test="${not empty conq.descricao}">
-																<p class="small text-secondary mb-0"><c:out value="${conq.descricao}" /></p>
+													<div class="py-3" style="border-bottom: 1px solid var(--surface-rule);">
+														<div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2 mb-1">
+															<strong><c:out value="${conq.titulo}" /></strong>
+															<c:if test="${not empty conq.data}">
+																<span class="lab-mono small" style="color: var(--ink-muted);">
+																	<c:out value="${conq.data}" />
+																</span>
 															</c:if>
 														</div>
+														<c:if test="${not empty conq.descricao}">
+															<p class="small mb-0" style="color: var(--ink-secondary);"><c:out value="${conq.descricao}" /></p>
+														</c:if>
 													</div>
 												</c:forEach>
 											</div>
