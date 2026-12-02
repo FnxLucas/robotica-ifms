@@ -61,6 +61,10 @@ public class ParticipacaoControle extends HttpServlet {
 			case "novo":
 				novaParticipacao(request, response);
 				break;
+			case "editar":
+				editarParticipacao(request, response);
+				break;
+			case "atualizar":
 			case "inserir":
 				gravarParticipacao(request, response);
 				break;
@@ -71,7 +75,9 @@ public class ParticipacaoControle extends HttpServlet {
 				listarParticipacoes(request, response);
 				break;
 			}
-		} catch (Exception ex) {
+		} catch (NumberFormatException ex) {
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+		} catch (SQLException ex) {
 			throw new ServletException(ex);
 		}
 	}
@@ -106,27 +112,47 @@ public class ParticipacaoControle extends HttpServlet {
 		dispatcher.forward(request, response);
 	}
 
+	private void editarParticipacao(HttpServletRequest request, HttpServletResponse response)
+			throws SQLException, ServletException, IOException {
+		Participacao participacao = participacaoDAO.buscarPorChave(
+			Long.parseLong(request.getParameter("estudanteId")),
+			Long.parseLong(request.getParameter("atividadeId")));
+		if (participacao == null) {
+			response.sendError(HttpServletResponse.SC_NOT_FOUND);
+			return;
+		}
+		request.setAttribute("participacao", participacao);
+		request.getRequestDispatcher("/admin/admin-nova-participacao.jsp").forward(request, response);
+	}
+
 	private void gravarParticipacao(HttpServletRequest request, HttpServletResponse response)
 			throws SQLException, IOException {
-		String estudanteIdStr = request.getParameter("estudanteId");
-		String atividadeIdStr = request.getParameter("atividadeId");
+		if (!"POST".equals(request.getMethod())) {
+			response.setHeader("Allow", "POST");
+			response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
+			return;
+		}
+		Estudante estudante = new Estudante();
+		estudante.setId(Long.parseLong(request.getParameter("estudanteId")));
+		Atividade atividade = new Atividade();
+		atividade.setId(Long.parseLong(request.getParameter("atividadeId")));
 		String funcao = request.getParameter("funcao");
-		String descricaoContribuicao = request.getParameter("descricaoContribuicao");
+		String contribuicao = request.getParameter("descricaoContribuicao");
+		funcao = funcao == null ? "" : funcao.trim();
+		if (funcao.codePointCount(0, funcao.length()) > 100) {
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+			return;
+		}
+		Participacao participacao = new Participacao(estudante, atividade,
+			funcao, contribuicao == null ? "" : contribuicao.trim());
 
-		if (estudanteIdStr != null && !estudanteIdStr.isBlank() && atividadeIdStr != null && !atividadeIdStr.isBlank()) {
-			Estudante est = new Estudante();
-			est.setId(Long.parseLong(estudanteIdStr.trim()));
-
-			Atividade ativ = new Atividade();
-			ativ.setId(Long.parseLong(atividadeIdStr.trim()));
-
-			Participacao part = new Participacao(
-				est,
-				ativ,
-				funcao != null ? funcao.trim() : "",
-				descricaoContribuicao != null ? descricaoContribuicao.trim() : ""
-			);
-			participacaoDAO.salvar(part);
+		if ("atualizar".equals(request.getParameter("acao"))) {
+			if (!participacaoDAO.atualizar(participacao)) {
+				response.sendError(HttpServletResponse.SC_NOT_FOUND);
+				return;
+			}
+		} else {
+			participacaoDAO.salvar(participacao);
 		}
 
 		response.sendRedirect(request.getContextPath() + "/admin/participacoes?acao=listar&sucesso=true");

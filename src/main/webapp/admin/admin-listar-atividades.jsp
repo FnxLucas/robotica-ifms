@@ -29,7 +29,7 @@
 				<div>
 					<span class="badge-portal badge-tipo mb-1">
 						<i class="fa-solid fa-lock-open me-1"></i>
-						Área de Gestão
+						<fmt:message key="admin.badge.gestao" />
 					</span>
 					<h2 class="fw-bold m-0" style="color: var(--color-secondary);">
 						<fmt:message key="admin.atividades.titulo" />
@@ -48,6 +48,12 @@
 					<span><fmt:message key="${mensagemSucesso}" /></span>
 				</div>
 			</c:if>
+			<c:if test="${mensagemErro != null}">
+				<div class="alert-portal alert-portal-danger">
+					<i class="fa-solid fa-triangle-exclamation fa-lg"></i>
+					<span><fmt:message key="${mensagemErro}" /></span>
+				</div>
+			</c:if>
 
 			<!-- Tabela de Atividades -->
 			<div class="card-portal overflow-hidden">
@@ -61,7 +67,7 @@
 								<th><fmt:message key="admin.atividades.tabela.periodos" /></th>
 								<th><fmt:message key="admin.atividades.tabela.situacao" /></th>
 								<th><fmt:message key="admin.atividades.tabela.datas" /></th>
-								<th class="text-end" style="width: 120px;"><fmt:message key="admin.atividades.tabela.acoes" /></th>
+								<th class="text-end" style="width: 210px;"><fmt:message key="admin.atividades.tabela.acoes" /></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -111,12 +117,19 @@
 												</c:if>
 											</td>
 											<td class="text-end">
-												<a class="btn-portal-danger" 
-												   href="${pageContext.request.contextPath}/admin/atividades?acao=apagar&id=${ativ.id}"
-												   onclick="return confirm('<fmt:message key="admin.atividades.confirmar.excluir" />');">
-													<i class="fa-solid fa-trash-can"></i>
-													<fmt:message key="btn.excluir" />
-												</a>
+												<div class="d-inline-flex align-items-center gap-2">
+													<a class="btn-portal-outline text-decoration-none py-1 px-2 small"
+													   href="${pageContext.request.contextPath}/admin/atividades?acao=editar&id=${ativ.id}">
+														<i class="fa-solid fa-pen-to-square"></i>
+														<fmt:message key="btn.editar" />
+													</a>
+													<a class="btn-portal-danger text-decoration-none py-1 px-2"
+													   href="${pageContext.request.contextPath}/admin/atividades?acao=apagar&id=${ativ.id}"
+													   onclick="return confirm('<fmt:message key="admin.atividades.confirmar.excluir" />');">
+														<i class="fa-solid fa-trash-can"></i>
+														<fmt:message key="btn.excluir" />
+													</a>
+												</div>
 											</td>
 										</tr>
 									</c:forEach>

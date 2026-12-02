@@ -29,7 +29,7 @@
 				<div>
 					<span class="badge-portal badge-tipo mb-1">
 						<i class="fa-solid fa-lock-open me-1"></i>
-						Área de Gestão
+						<fmt:message key="admin.badge.gestao" />
 					</span>
 					<h2 class="fw-bold m-0" style="color: var(--color-secondary);">
 						<fmt:message key="admin.participacoes.titulo" />
@@ -59,7 +59,7 @@
 								<th><fmt:message key="admin.participacoes.tabela.atividade" /></th>
 								<th><fmt:message key="admin.participacoes.tabela.funcao" /></th>
 								<th><fmt:message key="admin.participacoes.tabela.contribuicao" /></th>
-								<th class="text-end" style="width: 120px;"><fmt:message key="admin.participacoes.tabela.acoes" /></th>
+								<th class="text-end" style="width: 220px;"><fmt:message key="admin.participacoes.tabela.acoes" /></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -67,7 +67,7 @@
 								<c:when test="${empty listaParticipacoes}">
 									<tr>
 										<td colspan="5" class="text-center py-4 text-muted">
-											Nenhuma participação vinculada ainda.
+											<fmt:message key="admin.participacoes.nenhuma" />
 										</td>
 									</tr>
 								</c:when>
@@ -99,6 +99,9 @@
 												<c:out value="${part.descricaoContribuicao}" />
 											</td>
 											<td class="text-end">
+												<a class="btn-portal-outline" href="${pageContext.request.contextPath}/admin/participacoes?acao=editar&amp;estudanteId=${part.estudante.id}&amp;atividadeId=${part.atividade.id}">
+													<fmt:message key="btn.editar" />
+												</a>
 												<a class="btn-portal-danger" 
 												   href="${pageContext.request.contextPath}/admin/participacoes?acao=apagar&estudanteId=${part.estudante.id}&atividadeId=${part.atividade.id}"
 												   onclick="return confirm('<fmt:message key="admin.participacoes.confirmar.excluir" />');">

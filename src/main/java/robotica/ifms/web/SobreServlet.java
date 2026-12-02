@@ -28,7 +28,7 @@ public class SobreServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		try {
-			List<Coordenador> coordenadores = coordenadorDAO.listarTodos();
+			List<Coordenador> coordenadores = coordenadorDAO.listarAtivos();
 			request.setAttribute("coordenadores", coordenadores);
 			request.getRequestDispatcher("/publica/publica-sobre.jsp").forward(request, response);
 		} catch (SQLException e) {
