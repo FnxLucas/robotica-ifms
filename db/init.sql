@@ -94,7 +94,7 @@ INSERT INTO periodo_letivo (id, ano, semestre) VALUES
     ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO estudante (id, nome, minibio, foto, email, senha_hash, ativo) VALUES
-    (1, 'Lucas Vinicius Rodrigues Xavier', 'Estudante do curso superior de Tecnologia em Sistemas para Internet (TSI).', NULL, 'lucas.xavier@estudante.ifms.edu.br', '$2a$10$tq/UL8CtyKP5d8gDfxNw9uQnfHlFx07RxVwJolTxCutjo8yGl9J/K', TRUE)
+    (1, 'Lucas Vinicius Rodrigues Xavier', 'Estudante do curso superior de Tecnologia em Sistemas para Internet (TSI).', NULL, 'lucas.xavier3@estudante.ifms.edu.br', '$2a$10$tq/UL8CtyKP5d8gDfxNw9uQnfHlFx07RxVwJolTxCutjo8yGl9J/K', TRUE)
     ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO atividade (id, titulo, tipo, descricao, data_inicio, data_fim, situacao, coordenador_id) VALUES
