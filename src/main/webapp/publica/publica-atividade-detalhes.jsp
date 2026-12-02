@@ -1,20 +1,13 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn"%>
 
 <!DOCTYPE html>
-<html lang="${sessionScope.currentLocale != null ? sessionScope.currentLocale : 'pt-BR'}">
+<html lang="${fn:replace(sessionScope.currentLocale != null ? sessionScope.currentLocale : 'pt-BR', '_', '-')}">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<jsp:include page="/shared/head.jsp" />
 	<title><c:out value="${atividade.titulo}" /> — <fmt:message key="app.nome" /></title>
-
-	<!-- Bootstrap & Ícones -->
-	<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/bootstrap-5.1.3-dist/css/bootstrap.min.css">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-	<!-- Tokens CSS (Figma portal-robo) -->
-	<link rel="stylesheet" href="${pageContext.request.contextPath}/css/tokens.css">
 </head>
 <body>
 
@@ -22,123 +15,98 @@
 		<jsp:param name="pagina" value="atividades" />
 	</jsp:include>
 
-	<main class="main-content py-5">
+	<main id="main-content" class="main-content py-5">
 		<div class="container">
-			<!-- Botão de Retorno -->
 			<div class="mb-4">
-				<a href="${pageContext.request.contextPath}/atividades" class="btn-portal-outline btn-sm">
-					<i class="fa-solid fa-arrow-left"></i>
-					<fmt:message key="detalhes.voltar" />
+				<a href="${pageContext.request.contextPath}/atividades" class="lab-btn lab-btn-outline lab-btn-sm">
+					<i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+					<span><fmt:message key="detalhes.voltar" /></span>
 				</a>
 			</div>
 
-			<!-- Card Principal de Detalhes -->
-			<div class="card-portal p-4 p-md-5 mb-5">
-				<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+			<article class="lab-spec-sheet mb-5">
+				<div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
 					<div>
-						<span class="badge-portal badge-tipo mb-2">
-							<c:out value="${atividade.tipo}" />
-						</span>
-						<h2 class="fw-bold mb-1" style="color: var(--color-secondary);">
+						<h1 class="mb-2" style="font-size: var(--text-h1); font-weight: 800;">
 							<c:out value="${atividade.titulo}" />
-						</h2>
+						</h1>
+						<div class="d-flex flex-wrap gap-2">
+							<span class="lab-stamp lab-stamp-type"><c:out value="${atividade.tipo}" /></span>
+							<span class="lab-stamp ${atividade.situacao == 'Concluída' ? 'lab-stamp-concluida' : (atividade.situacao == 'Em andamento' ? 'lab-stamp-andamento' : 'lab-stamp-planejada')}">
+								<c:out value="${atividade.situacao}" />
+							</span>
+						</div>
 					</div>
-					<span class="badge-portal ${atividade.situacao == 'Concluída' ? 'badge-situacao-concluida' : (atividade.situacao == 'Em andamento' ? 'badge-situacao-andamento' : 'badge-situacao-planejada')} fs-6 px-3 py-2">
-						<i class="fa-solid fa-circle-dot me-1"></i>
-						<c:out value="${atividade.situacao}" />
-					</span>
 				</div>
 
-				<hr class="my-4 border-secondary opacity-25">
-
-				<!-- Meta Informações em Grid -->
-				<div class="row g-4 mb-4">
-					<div class="col-md-4">
-						<div class="p-3 rounded bg-light border">
-							<div class="text-muted small mb-1">
-								<i class="fa-solid fa-calendar-check me-1 text-primary"></i>
-								<fmt:message key="detalhes.periodos" />
-							</div>
-							<div class="fw-bold text-dark">
-								<c:choose>
-									<c:when test="${not empty atividade.periodos}">
+				<dl class="lab-spec-dl">
+					<div class="lab-spec-item">
+						<dt><fmt:message key="detalhes.periodos" /></dt>
+						<dd>
+							<c:choose>
+								<c:when test="${not empty atividade.periodos}">
+									<div class="d-flex flex-wrap gap-1">
 										<c:forEach var="p" items="${atividade.periodos}">
-											<span class="badge-periodo me-1"><c:out value="${p.rotulo}" /></span>
+											<span class="lab-stamp lab-stamp-period"><c:out value="${p.rotulo}" /></span>
 										</c:forEach>
-									</c:when>
-									<c:otherwise>—</c:otherwise>
-								</c:choose>
-							</div>
-						</div>
+									</div>
+								</c:when>
+								<c:otherwise>—</c:otherwise>
+							</c:choose>
+						</dd>
 					</div>
 
-					<div class="col-md-4">
-						<div class="p-3 rounded bg-light border">
-							<div class="text-muted small mb-1">
-								<i class="fa-regular fa-clock me-1 text-success"></i>
-								<fmt:message key="detalhes.datas" />
-							</div>
-							<div class="fw-bold text-dark">
-								<c:out value="${atividade.dataInicio}" />
-								<c:if test="${not empty atividade.dataFim}">
-									— <c:out value="${atividade.dataFim}" />
-								</c:if>
-							</div>
-						</div>
+					<div class="lab-spec-item">
+						<dt><fmt:message key="detalhes.datas" /></dt>
+						<dd class="lab-mono">
+							<c:out value="${atividade.dataInicio}" />
+							<c:if test="${not empty atividade.dataFim}">
+								&nbsp;→&nbsp;<c:out value="${atividade.dataFim}" />
+							</c:if>
+						</dd>
 					</div>
 
-					<div class="col-md-4">
-						<div class="p-3 rounded bg-light border">
-							<div class="text-muted small mb-1">
-								<i class="fa-solid fa-user-tie me-1 text-info"></i>
-								<fmt:message key="detalhes.coordenador" />
-							</div>
-							<div class="fw-bold text-dark">
-								<c:choose>
-									<c:when test="${not empty atividade.coordenador}">
-										<c:out value="${atividade.coordenador.nome}" />
-									</c:when>
-									<c:otherwise>IFMS</c:otherwise>
-								</c:choose>
-							</div>
-						</div>
+					<div class="lab-spec-item">
+						<dt><fmt:message key="detalhes.coordenador" /></dt>
+						<dd>
+							<c:choose>
+								<c:when test="${not empty atividade.coordenador}">
+									<c:out value="${atividade.coordenador.nome}" />
+								</c:when>
+								<c:otherwise>IFMS</c:otherwise>
+							</c:choose>
+						</dd>
 					</div>
-				</div>
+				</dl>
 
-				<!-- Descrição Completa -->
-				<div>
-					<h5 class="fw-bold mb-2" style="color: var(--color-secondary);">
+				<section>
+					<h2 style="font-size: var(--text-h3); font-weight: 700; margin-bottom: 0.65rem;">
 						<fmt:message key="detalhes.descricao" />
-					</h5>
-					<p class="text-secondary" style="line-height: 1.8; font-size: 15px;">
+					</h2>
+					<p class="lab-prose mb-0" style="color: var(--ink-secondary); line-height: 1.7;">
 						<c:out value="${atividade.descricao}" />
 					</p>
-				</div>
-			</div>
+				</section>
+			</article>
 
-			<!-- Estudantes Participantes -->
-			<div class="mb-5">
-				<div class="mb-3">
-					<h3 class="fw-bold m-0" style="color: var(--color-secondary);">
-						<i class="fa-solid fa-people-group me-2 text-primary"></i>
-						<fmt:message key="detalhes.participantes.titulo" />
-					</h3>
-					<p class="text-secondary small m-0">
-						<fmt:message key="detalhes.participantes.subtitulo" />
-					</p>
+			<section class="mb-5">
+				<div class="lab-section-head">
+					<div>
+						<h2><fmt:message key="detalhes.participantes.titulo" /></h2>
+						<p class="lab-section-sub"><fmt:message key="detalhes.participantes.subtitulo" /></p>
+					</div>
 				</div>
 
 				<c:choose>
 					<c:when test="${empty atividade.participacoes}">
-						<div class="card-portal p-4 text-center">
-							<i class="fa-solid fa-user-slash fa-2x text-muted mb-2"></i>
-							<p class="text-secondary m-0"><fmt:message key="detalhes.participantes.nenhum" /></p>
+						<div class="lab-empty">
+							<p class="m-0"><fmt:message key="detalhes.participantes.nenhum" /></p>
 						</div>
 					</c:when>
 					<c:otherwise>
-						<div class="card-portal overflow-hidden">
+						<div class="lab-table-wrap">
 							<div class="table-responsive">
-								<table class="table-portal mb-0">
+								<table class="lab-table">
 									<thead>
 										<tr>
 											<th><fmt:message key="detalhes.tabela.estudante" /></th>
@@ -152,28 +120,30 @@
 												<td>
 													<div class="d-flex align-items-center gap-3">
 														<c:choose>
-															<c:when test="${not empty part.estudante.foto && part.estudante.foto.startsWith('http')}">
-																<img src="${part.estudante.foto}" alt="${part.estudante.nome}" class="avatar-student" style="width: 44px; height: 44px;">
+															<c:when test="${not empty part.estudante.foto && (fn:startsWith(part.estudante.foto, 'http://') || fn:startsWith(part.estudante.foto, 'https://'))}">
+																<img src="<c:out value='${part.estudante.foto}' />" alt="<c:out value='${part.estudante.nome}' />" class="lab-avatar-sm" width="44" height="44" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
+																<span class="lab-avatar-initials lab-avatar-initials-sm" style="display: none;" aria-hidden="true">
+																	<c:out value="${fn:substring(part.estudante.nome, 0, 1)}" />
+																</span>
 															</c:when>
 															<c:otherwise>
-																<div class="avatar-placeholder" title="Perfil sem foto">
-																	<i class="fa-solid fa-user"></i>
-																</div>
+																<span class="lab-avatar-initials lab-avatar-initials-sm" aria-hidden="true">
+																	<c:out value="${fn:substring(part.estudante.nome, 0, 1)}" />
+																</span>
 															</c:otherwise>
 														</c:choose>
 														<div>
-															<strong class="d-block text-dark"><c:out value="${part.estudante.nome}" /></strong>
-															<span class="small text-muted"><c:out value="${part.estudante.minibio}" /></span>
+															<strong class="d-block"><c:out value="${part.estudante.nome}" /></strong>
+															<c:if test="${not empty part.estudante.minibio}">
+																<span class="small" style="color: var(--ink-secondary);"><c:out value="${part.estudante.minibio}" /></span>
+															</c:if>
 														</div>
 													</div>
 												</td>
 												<td>
-													<span class="badge-portal badge-tipo">
-														<i class="fa-solid fa-id-badge me-1"></i>
-														<c:out value="${part.funcao}" />
-													</span>
+													<span class="lab-stamp lab-stamp-type"><c:out value="${part.funcao}" /></span>
 												</td>
-												<td class="text-secondary small" style="line-height: 1.5;">
+												<td style="color: var(--ink-secondary);">
 													<c:out value="${part.descricaoContribuicao}" />
 												</td>
 											</tr>
@@ -184,23 +154,38 @@
 						</div>
 					</c:otherwise>
 				</c:choose>
-			</div>
-			<section class="mt-5" aria-labelledby="titulo-conquistas">
-				<h2 id="titulo-conquistas" class="fw-bold"><fmt:message key="nav.conquistas" /></h2>
+			</section>
+
+			<section aria-labelledby="titulo-conquistas">
+				<div class="lab-section-head">
+					<h2 id="titulo-conquistas"><fmt:message key="nav.conquistas" /></h2>
+				</div>
 				<c:choose>
 					<c:when test="${empty atividade.conquistas}">
-						<p class="text-muted"><fmt:message key="atividade.conquistas.vazio" /></p>
+						<div class="lab-empty">
+							<p class="m-0"><fmt:message key="atividade.conquistas.vazio" /></p>
+						</div>
 					</c:when>
 					<c:otherwise>
-						<div class="row g-3">
+						<div class="row g-4">
 							<c:forEach var="conquista" items="${atividade.conquistas}">
 								<div class="col-md-6">
-									<article class="card-portal p-3 h-100">
-										<h3 class="h5"><c:out value="${conquista.titulo}" /></h3>
-										<c:if test="${not empty conquista.data}">
-											<time class="text-muted" datetime="${conquista.data}">${conquista.data}</time>
-										</c:if>
-										<p class="mb-0"><c:out value="${conquista.descricao}" /></p>
+									<article class="lab-plate lab-plate-ruled-top">
+										<div>
+											<div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+												<span class="lab-stamp lab-stamp-award">
+													<i class="fa-solid fa-trophy" aria-hidden="true"></i>
+													<span>OBR / IFMS</span>
+												</span>
+												<c:if test="${not empty conquista.data}">
+													<time class="lab-mono small" style="color: var(--ink-muted);" datetime="${conquista.data}">
+														<c:out value="${conquista.data}" />
+													</time>
+												</c:if>
+											</div>
+											<h3 class="lab-plate-title"><c:out value="${conquista.titulo}" /></h3>
+											<p class="lab-plate-desc"><c:out value="${conquista.descricao}" /></p>
+										</div>
 									</article>
 								</div>
 							</c:forEach>
