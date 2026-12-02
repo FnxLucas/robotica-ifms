@@ -6,7 +6,7 @@ COPY src ./src
 RUN mvn -B -q clean package -DskipTests
 
 FROM eclipse-temurin:24-jdk-noble
-ARG TOMCAT_VERSION=9.0.122
+ARG TOMCAT_VERSION=9.0.124
 ENV CATALINA_HOME=/usr/local/tomcat
 ENV PATH="${CATALINA_HOME}/bin:${PATH}"
 RUN apt-get update \
