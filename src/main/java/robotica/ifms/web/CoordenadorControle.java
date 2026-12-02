@@ -199,14 +199,13 @@ public class CoordenadorControle extends HttpServlet {
 		String nome = trimOrNull(request.getParameter("nome"));
 		String email = trimOrNull(request.getParameter("email"));
 		String minibio = trimOrNull(request.getParameter("minibio"));
-		String foto = trimOrNull(request.getParameter("foto"));
 
 		Coordenador coordenador = new Coordenador();
 		coordenador.setId(id);
 		coordenador.setNome(nome);
 		coordenador.setEmail(email != null ? email.toLowerCase() : null);
 		coordenador.setMinibio(minibio);
-		coordenador.setFoto(foto);
+		coordenador.setFoto(existente.getFoto());
 		coordenador.setAtivo(existente.isAtivo());
 
 		if (nome == null || email == null) {

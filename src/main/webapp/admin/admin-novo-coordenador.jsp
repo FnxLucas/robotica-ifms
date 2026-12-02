@@ -96,44 +96,38 @@
 					</div>
 
 					<!-- Senha Inicial (somente no cadastro) -->
-					<c:choose>
-						<c:when test="${not modoEdicao}">
-							<div class="mb-3">
-								<label for="senha" class="form-label-portal">
-									<fmt:message key="admin.coordenadores.form.senha" /> *
-								</label>
-								<input type="password" class="form-control-portal" id="senha" name="senha" required minlength="6"
-								       placeholder="••••••••">
-								<div class="form-text small text-muted">
-									<fmt:message key="admin.coordenadores.form.senha.ajuda" />
-								</div>
+					<c:if test="${not modoEdicao}">
+						<div class="mb-3">
+							<label for="senha" class="form-label-portal">
+								<fmt:message key="admin.coordenadores.form.senha" /> *
+							</label>
+							<input type="password" class="form-control-portal" id="senha" name="senha" required minlength="6"
+							       placeholder="••••••••">
+							<div class="form-text small text-muted">
+								<fmt:message key="admin.coordenadores.form.senha.ajuda" />
 							</div>
-						</c:when>
-						<c:otherwise>
-							<div class="alert alert-light border small text-secondary mb-3">
-								<i class="fa-solid fa-shield-halved me-1 text-success"></i>
-								<fmt:message key="admin.coordenadores.form.senha.edicao_aviso" />
-							</div>
-						</c:otherwise>
-					</c:choose>
+						</div>
+					</c:if>
 
 					<!-- Minibio -->
-					<div class="mb-3">
+					<div class="${modoEdicao ? 'mb-4' : 'mb-3'}">
 						<label for="minibio" class="form-label-portal">
 							<fmt:message key="admin.coordenadores.form.minibio" />
 						</label>
 						<textarea class="form-control-portal" id="minibio" name="minibio" rows="3"><c:out value="${coordenador.minibio}" /></textarea>
 					</div>
 
-					<!-- Foto -->
-					<div class="mb-4">
-						<label for="foto" class="form-label-portal">
-							<fmt:message key="admin.coordenadores.form.foto" />
-						</label>
-						<input type="text" class="form-control-portal" id="foto" name="foto"
-						       value="<c:out value='${coordenador.foto}' />"
-						       placeholder="https://exemplo.com/foto.jpg ou nome_arquivo.jpg">
-					</div>
+					<c:if test="${not modoEdicao}">
+						<!-- Foto -->
+						<div class="mb-4">
+							<label for="foto" class="form-label-portal">
+								<fmt:message key="admin.coordenadores.form.foto" />
+							</label>
+							<input type="text" class="form-control-portal" id="foto" name="foto"
+							       value="<c:out value='${coordenador.foto}' />"
+							       placeholder="https://exemplo.com/foto.jpg ou nome_arquivo.jpg">
+						</div>
+					</c:if>
 
 					<!-- Botões de Ação -->
 					<div class="d-flex align-items-center justify-content-end gap-2 pt-3 border-top">
