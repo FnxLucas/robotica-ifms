@@ -68,7 +68,7 @@
 									<fmt:message key="admin.participacoes.form.estudante" /> *
 								</label>
 								<select class="form-select-portal" id="estudanteId" name="estudanteId" required>
-									<option value="">Selecione um estudante...</option>
+									<option value=""><fmt:message key="admin.participacoes.selecione_estudante" /></option>
 									<c:forEach var="e" items="${estudantes}">
 										<option value="${e.id}"><c:out value="${e.nome}" /></option>
 									</c:forEach>
@@ -81,7 +81,7 @@
 									<fmt:message key="admin.participacoes.form.atividade" /> *
 								</label>
 								<select class="form-select-portal" id="atividadeId" name="atividadeId" required>
-									<option value="">Selecione uma atividade...</option>
+									<option value=""><fmt:message key="admin.conquistas.selecioneAtividade" /></option>
 									<c:forEach var="a" items="${atividades}">
 										<option value="${a.id}">[<c:out value="${a.tipo}" />] <c:out value="${a.titulo}" /></option>
 									</c:forEach>

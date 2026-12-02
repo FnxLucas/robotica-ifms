@@ -29,7 +29,7 @@
 				<div>
 					<span class="badge-portal badge-tipo mb-1">
 						<i class="fa-solid fa-lock-open me-1"></i>
-						Área de Gestão
+						<fmt:message key="admin.badge.gestao" />
 					</span>
 					<h2 class="fw-bold m-0" style="color: var(--color-secondary);">
 						<fmt:message key="admin.participacoes.titulo" />
@@ -67,7 +67,7 @@
 								<c:when test="${empty listaParticipacoes}">
 									<tr>
 										<td colspan="5" class="text-center py-4 text-muted">
-											Nenhuma participação vinculada ainda.
+											<fmt:message key="admin.participacoes.nenhuma" />
 										</td>
 									</tr>
 								</c:when>
