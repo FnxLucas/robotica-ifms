@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T19:50:00Z",
+  "title": "Design System: Portal da Robótica — IFMS Campus Campo Grande",
+  "extensions": {
+    "colorMeta": {
+      "ifms-forest": {
+        "role": "primary",
+        "displayName": "IFMS Forest",
+        "canonical": "oklch(42.4% 0.0928 159.1)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0418 159.1)",
+          "oklch(28.0% 0.0696 159.1)",
+          "oklch(40.0% 0.0882 159.1)",
+          "oklch(52.0% 0.0928 159.1)",
+          "oklch(64.0% 0.0882 159.1)",
+          "oklch(76.0% 0.0668 159.1)",
+          "oklch(86.0% 0.039 159.1)",
+          "oklch(95.0% 0.0167 159.1)"
+        ]
+      },
+      "ifms-forest-deep": {
+        "role": "primary",
+        "displayName": "IFMS Forest Deep",
+        "canonical": "oklch(33.6% 0.0726 159.2)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0326 159.2)",
+          "oklch(28.0% 0.0544 159.2)",
+          "oklch(40.0% 0.0689 159.2)",
+          "oklch(52.0% 0.0726 159.2)",
+          "oklch(64.0% 0.0689 159.2)",
+          "oklch(76.0% 0.0522 159.2)",
+          "oklch(86.0% 0.0305 159.2)",
+          "oklch(95.0% 0.0131 159.2)"
+        ]
+      },
+      "ifms-forest-tint": {
+        "role": "primary",
+        "displayName": "IFMS Forest Tint",
+        "canonical": "oklch(94.0% 0.0166 162.7)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0075 162.7)",
+          "oklch(28.0% 0.0125 162.7)",
+          "oklch(40.0% 0.0158 162.7)",
+          "oklch(52.0% 0.0166 162.7)",
+          "oklch(64.0% 0.0158 162.7)",
+          "oklch(76.0% 0.012 162.7)",
+          "oklch(86.0% 0.007 162.7)",
+          "oklch(95.0% 0.003 162.7)"
+        ]
+      },
+      "ifms-forest-border": {
+        "role": "primary",
+        "displayName": "IFMS Forest Border",
+        "canonical": "oklch(81.1% 0.0459 161.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0206 161.5)",
+          "oklch(28.0% 0.0344 161.5)",
+          "oklch(40.0% 0.0436 161.5)",
+          "oklch(52.0% 0.0459 161.5)",
+          "oklch(64.0% 0.0436 161.5)",
+          "oklch(76.0% 0.033 161.5)",
+          "oklch(86.0% 0.0193 161.5)",
+          "oklch(95.0% 0.0083 161.5)"
+        ]
+      },
+      "ifms-crimson": {
+        "role": "secondary",
+        "displayName": "IFMS Crimson",
+        "canonical": "oklch(50.5% 0.1905 27.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0857 27.5)",
+          "oklch(28.0% 0.1429 27.5)",
+          "oklch(40.0% 0.181 27.5)",
+          "oklch(52.0% 0.1905 27.5)",
+          "oklch(64.0% 0.181 27.5)",
+          "oklch(76.0% 0.1372 27.5)",
+          "oklch(86.0% 0.08 27.5)",
+          "oklch(95.0% 0.0343 27.5)"
+        ]
+      },
+      "ifms-crimson-deep": {
+        "role": "secondary",
+        "displayName": "IFMS Crimson Deep",
+        "canonical": "oklch(41.9% 0.1563 27.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0703 27.3)",
+          "oklch(28.0% 0.1172 27.3)",
+          "oklch(40.0% 0.1485 27.3)",
+          "oklch(52.0% 0.1563 27.3)",
+          "oklch(64.0% 0.1485 27.3)",
+          "oklch(76.0% 0.1125 27.3)",
+          "oklch(86.0% 0.0656 27.3)",
+          "oklch(95.0% 0.0281 27.3)"
+        ]
+      },
+      "ifms-crimson-tint": {
+        "role": "secondary",
+        "displayName": "IFMS Crimson Tint",
+        "canonical": "oklch(95.1% 0.0185 17.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0083 17.5)",
+          "oklch(28.0% 0.0139 17.5)",
+          "oklch(40.0% 0.0176 17.5)",
+          "oklch(52.0% 0.0185 17.5)",
+          "oklch(64.0% 0.0176 17.5)",
+          "oklch(76.0% 0.0133 17.5)",
+          "oklch(86.0% 0.0078 17.5)",
+          "oklch(95.0% 0.0033 17.5)"
+        ]
+      },
+      "ifms-crimson-border": {
+        "role": "secondary",
+        "displayName": "IFMS Crimson Border",
+        "canonical": "oklch(81.4% 0.0571 18.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0257 18.4)",
+          "oklch(28.0% 0.0428 18.4)",
+          "oklch(40.0% 0.0542 18.4)",
+          "oklch(52.0% 0.0571 18.4)",
+          "oklch(64.0% 0.0542 18.4)",
+          "oklch(76.0% 0.0411 18.4)",
+          "oklch(86.0% 0.024 18.4)",
+          "oklch(95.0% 0.0103 18.4)"
+        ]
+      },
+      "drafting-paper": {
+        "role": "neutral",
+        "displayName": "Drafting Paper",
+        "canonical": "oklch(96.0% 0.0058 153.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0026 153.8)",
+          "oklch(28.0% 0.0044 153.8)",
+          "oklch(40.0% 0.0055 153.8)",
+          "oklch(52.0% 0.0058 153.8)",
+          "oklch(64.0% 0.0055 153.8)",
+          "oklch(76.0% 0.0042 153.8)",
+          "oklch(86.0% 0.0024 153.8)",
+          "oklch(95.0% 0.001 153.8)"
+        ]
+      },
+      "spec-sheet": {
+        "role": "neutral",
+        "displayName": "Spec Sheet",
+        "canonical": "oklch(98.9% 0.0025 165.1)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0018 165.1)",
+          "oklch(28.0% 0.003 165.1)",
+          "oklch(40.0% 0.0038 165.1)",
+          "oklch(52.0% 0.004 165.1)",
+          "oklch(64.0% 0.0038 165.1)",
+          "oklch(76.0% 0.0029 165.1)",
+          "oklch(86.0% 0.0017 165.1)",
+          "oklch(95.0% 0.0007 165.1)"
+        ]
+      },
+      "bench-muted": {
+        "role": "neutral",
+        "displayName": "Bench Muted",
+        "canonical": "oklch(93.6% 0.0108 158.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0049 158.8)",
+          "oklch(28.0% 0.0081 158.8)",
+          "oklch(40.0% 0.0103 158.8)",
+          "oklch(52.0% 0.0108 158.8)",
+          "oklch(64.0% 0.0103 158.8)",
+          "oklch(76.0% 0.0078 158.8)",
+          "oklch(86.0% 0.0045 158.8)",
+          "oklch(95.0% 0.0019 158.8)"
+        ]
+      },
+      "ledger-hover": {
+        "role": "neutral",
+        "displayName": "Ledger Hover",
+        "canonical": "oklch(94.5% 0.0108 158.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0049 158.8)",
+          "oklch(28.0% 0.0081 158.8)",
+          "oklch(40.0% 0.0102 158.8)",
+          "oklch(52.0% 0.0108 158.8)",
+          "oklch(64.0% 0.0102 158.8)",
+          "oklch(76.0% 0.0078 158.8)",
+          "oklch(86.0% 0.0045 158.8)",
+          "oklch(95.0% 0.0019 158.8)"
+        ]
+      },
+      "hairline-rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "oklch(85.2% 0.0178 159.1)",
+        "tonalRamp": [
+          "oklch(16.0% 0.008 159.1)",
+          "oklch(28.0% 0.0134 159.1)",
+          "oklch(40.0% 0.0169 159.1)",
+          "oklch(52.0% 0.0178 159.1)",
+          "oklch(64.0% 0.0169 159.1)",
+          "oklch(76.0% 0.0128 159.1)",
+          "oklch(86.0% 0.0075 159.1)",
+          "oklch(95.0% 0.0032 159.1)"
+        ]
+      },
+      "graphite-rule": {
+        "role": "neutral",
+        "displayName": "Graphite Rule",
+        "canonical": "oklch(68.1% 0.0268 160.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0121 160.3)",
+          "oklch(28.0% 0.0201 160.3)",
+          "oklch(40.0% 0.0255 160.3)",
+          "oklch(52.0% 0.0268 160.3)",
+          "oklch(64.0% 0.0255 160.3)",
+          "oklch(76.0% 0.0193 160.3)",
+          "oklch(86.0% 0.0113 160.3)",
+          "oklch(95.0% 0.0048 160.3)"
+        ]
+      },
+      "carbon-ink": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "oklch(20.5% 0.012 167.2)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0054 167.2)",
+          "oklch(28.0% 0.009 167.2)",
+          "oklch(40.0% 0.0114 167.2)",
+          "oklch(52.0% 0.012 167.2)",
+          "oklch(64.0% 0.0114 167.2)",
+          "oklch(76.0% 0.0087 167.2)",
+          "oklch(86.0% 0.0051 167.2)",
+          "oklch(95.0% 0.0022 167.2)"
+        ]
+      },
+      "slate-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "oklch(37.9% 0.0166 166.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0075 166.3)",
+          "oklch(28.0% 0.0125 166.3)",
+          "oklch(40.0% 0.0158 166.3)",
+          "oklch(52.0% 0.0166 166.3)",
+          "oklch(64.0% 0.0158 166.3)",
+          "oklch(76.0% 0.012 166.3)",
+          "oklch(86.0% 0.007 166.3)",
+          "oklch(95.0% 0.003 166.3)"
+        ]
+      },
+      "ash-ink": {
+        "role": "neutral",
+        "displayName": "Ash Ink",
+        "canonical": "oklch(46.2% 0.0178 164.1)",
+        "tonalRamp": [
+          "oklch(16.0% 0.008 164.1)",
+          "oklch(28.0% 0.0133 164.1)",
+          "oklch(40.0% 0.0169 164.1)",
+          "oklch(52.0% 0.0178 164.1)",
+          "oklch(64.0% 0.0169 164.1)",
+          "oklch(76.0% 0.0128 164.1)",
+          "oklch(86.0% 0.0075 164.1)",
+          "oklch(95.0% 0.0032 164.1)"
+        ]
+      },
+      "chalk-inverse": {
+        "role": "neutral",
+        "displayName": "Chalk Inverse",
+        "canonical": "oklch(100.0% 0.0 89.9)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0 89.9)",
+          "oklch(28.0% 0.0 89.9)",
+          "oklch(40.0% 0.0 89.9)",
+          "oklch(52.0% 0.0 89.9)",
+          "oklch(64.0% 0.0 89.9)",
+          "oklch(76.0% 0.0 89.9)",
+          "oklch(86.0% 0.0 89.9)",
+          "oklch(95.0% 0.0 89.9)"
+        ]
+      },
+      "sage-inverse": {
+        "role": "neutral",
+        "displayName": "Sage Inverse",
+        "canonical": "oklch(94.2% 0.0274 164.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0123 164.4)",
+          "oklch(28.0% 0.0205 164.4)",
+          "oklch(40.0% 0.026 164.4)",
+          "oklch(52.0% 0.0274 164.4)",
+          "oklch(64.0% 0.026 164.4)",
+          "oklch(76.0% 0.0197 164.4)",
+          "oklch(86.0% 0.0115 164.4)",
+          "oklch(95.0% 0.0049 164.4)"
+        ]
+      },
+      "status-active-bg": {
+        "role": "tertiary",
+        "displayName": "Active Status Mint",
+        "canonical": "oklch(93.9% 0.0232 161.7)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0104 161.7)",
+          "oklch(28.0% 0.0174 161.7)",
+          "oklch(40.0% 0.0221 161.7)",
+          "oklch(52.0% 0.0232 161.7)",
+          "oklch(64.0% 0.0221 161.7)",
+          "oklch(76.0% 0.0167 161.7)",
+          "oklch(86.0% 0.0097 161.7)",
+          "oklch(95.0% 0.0042 161.7)"
+        ]
+      },
+      "status-planned-bg": {
+        "role": "tertiary",
+        "displayName": "Planned Status Sand",
+        "canonical": "oklch(93.7% 0.0383 85.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0172 85.3)",
+          "oklch(28.0% 0.0287 85.3)",
+          "oklch(40.0% 0.0363 85.3)",
+          "oklch(52.0% 0.0383 85.3)",
+          "oklch(64.0% 0.0363 85.3)",
+          "oklch(76.0% 0.0275 85.3)",
+          "oklch(86.0% 0.0161 85.3)",
+          "oklch(95.0% 0.0069 85.3)"
+        ]
+      },
+      "status-planned-ink": {
+        "role": "tertiary",
+        "displayName": "Planned Ochre Ink",
+        "canonical": "oklch(40.2% 0.1012 49.1)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0455 49.1)",
+          "oklch(28.0% 0.0759 49.1)",
+          "oklch(40.0% 0.0961 49.1)",
+          "oklch(52.0% 0.1012 49.1)",
+          "oklch(64.0% 0.0961 49.1)",
+          "oklch(76.0% 0.0729 49.1)",
+          "oklch(86.0% 0.0425 49.1)",
+          "oklch(95.0% 0.0182 49.1)"
+        ]
+      },
+      "status-done-bg": {
+        "role": "tertiary",
+        "displayName": "Completed Status Ice",
+        "canonical": "oklch(93.0% 0.0176 234.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0079 234.5)",
+          "oklch(28.0% 0.0132 234.5)",
+          "oklch(40.0% 0.0168 234.5)",
+          "oklch(52.0% 0.0176 234.5)",
+          "oklch(64.0% 0.0168 234.5)",
+          "oklch(76.0% 0.0127 234.5)",
+          "oklch(86.0% 0.0074 234.5)",
+          "oklch(95.0% 0.0032 234.5)"
+        ]
+      },
+      "status-done-ink": {
+        "role": "tertiary",
+        "displayName": "Completed Slate-Blue Ink",
+        "canonical": "oklch(36.8% 0.0809 242.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0364 242.8)",
+          "oklch(28.0% 0.0607 242.8)",
+          "oklch(40.0% 0.0768 242.8)",
+          "oklch(52.0% 0.0809 242.8)",
+          "oklch(64.0% 0.0768 242.8)",
+          "oklch(76.0% 0.0582 242.8)",
+          "oklch(86.0% 0.034 242.8)",
+          "oklch(95.0% 0.0146 242.8)"
+        ]
+      },
+      "award-ochre-bg": {
+        "role": "tertiary",
+        "displayName": "Award Ochre Wash",
+        "canonical": "oklch(92.9% 0.0427 84.6)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0192 84.6)",
+          "oklch(28.0% 0.032 84.6)",
+          "oklch(40.0% 0.0406 84.6)",
+          "oklch(52.0% 0.0427 84.6)",
+          "oklch(64.0% 0.0406 84.6)",
+          "oklch(76.0% 0.0308 84.6)",
+          "oklch(86.0% 0.0179 84.6)",
+          "oklch(95.0% 0.0077 84.6)"
+        ]
+      },
+      "award-ochre-ink": {
+        "role": "tertiary",
+        "displayName": "Award Ochre Ink",
+        "canonical": "oklch(39.0% 0.0976 49.7)",
+        "tonalRamp": [
+          "oklch(16.0% 0.0439 49.7)",
+          "oklch(28.0% 0.0732 49.7)",
+          "oklch(40.0% 0.0927 49.7)",
+          "oklch(52.0% 0.0976 49.7)",
+          "oklch(64.0% 0.0927 49.7)",
+          "oklch(76.0% 0.0703 49.7)",
+          "oklch(86.0% 0.041 49.7)",
+          "oklch(95.0% 0.0176 49.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Reserved exclusively for the home hero headline over the institutional green band."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Internal page band h1 titles and login sheet headings."
+      },
+      "section-heading": {
+        "displayName": "Section Heading",
+        "purpose": "Major section h2 anchors placed directly beneath a 2px Carbon Ink top rule."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project ledger row titles, chronicle milestone titles, and award plate titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default reading text across narratives, project descriptions, and form inputs, capped at 68ch."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Register labels, form labels, compact button labels, and footer navigation links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tabular JetBrains Mono stamps, uppercase table headers, specification definition terms, and row indices."
+      }
+    },
+    "shadows": [
+      {
+        "name": "popover-float",
+        "value": "0 8px 24px rgba(18, 25, 22, 0.1)",
+        "purpose": "Sole shadow in the system, applied strictly to floating language switcher and coordinator dropdown menus."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Primary deceleration curve for button, navigation, and project ledger hover transitions."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Quick background and border feedback on form inputs, filter pills, chip links, and language trigger."
+      },
+      {
+        "name": "duration-standard",
+        "value": "180ms",
+        "purpose": "Standard state transition duration on buttons, navigation links, and ledger rows."
+      },
+      {
+        "name": "reduced-motion-fallback",
+        "value": "100ms",
+        "purpose": "Preserves crisp color and border feedback while removing spatial transforms under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "767.98px"
+      },
+      {
+        "name": "lg",
+        "value": "991.98px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Crimson Action Button",
+      "kind": "button",
+      "refersTo": "button-crimson",
+      "description": "High-emphasis institutional crimson button reserved for primary exploration, coordinator management entry, and login submit.",
+      "html": "<button class=\"ds-btn-crimson\" type=\"button\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polygon points=\"16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76\"/></svg><span>Explorar Atividades</span></button>",
+      "css": ".ds-btn-crimson { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.625rem 1.25rem; font-family: var(--font-display, 'Archivo', sans-serif); font-weight: 700; font-size: 0.9375rem; line-height: 1.2; color: var(--ink-inverse, #FFFFFF); background-color: var(--ifms-red, #B91C1C); border: 1.5px solid var(--ifms-red, #B91C1C); border-radius: var(--radius-sm, 4px); cursor: pointer; transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-crimson:hover { background-color: var(--ifms-red-deep, #8F1515); border-color: var(--ifms-red-deep, #8F1515); } .ds-btn-crimson:focus-visible { outline: 2px solid var(--ifms-red, #B91C1C); outline-offset: 2px; }"
+    },
+    {
+      "name": "Forest Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "IFMS Forest primary confirmation button used inside featured dossier plates and administrative submit actions.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><span>Ver detalhes</span><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.625rem 1.25rem; font-family: var(--font-display, 'Archivo', sans-serif); font-weight: 700; font-size: 0.9375rem; line-height: 1.2; color: var(--ink-inverse, #FFFFFF); background-color: var(--ifms-green, #0B5D3B); border: 1.5px solid var(--ifms-green, #0B5D3B); border-radius: var(--radius-sm, 4px); cursor: pointer; transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background-color: var(--ifms-green-deep, #074229); border-color: var(--ifms-green-deep, #074229); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ifms-red, #B91C1C); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Secondary Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Ruled secondary action button framed in Graphite Rule that inverts cleanly to Carbon Ink on hover.",
+      "html": "<button class=\"ds-btn-outline\" type=\"button\"><span>Ver todas as atividades</span><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.625rem 1.25rem; font-family: var(--font-display, 'Archivo', sans-serif); font-weight: 700; font-size: 0.9375rem; line-height: 1.2; color: var(--ink-primary, #121916); background-color: transparent; border: 1.5px solid var(--surface-rule-strong, #8B9E93); border-radius: var(--radius-sm, 4px); cursor: pointer; transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-outline:hover { background-color: var(--ink-primary, #121916); border-color: var(--ink-primary, #121916); color: var(--ink-inverse, #FFFFFF); } .ds-btn-outline:focus-visible { outline: 2px solid var(--ifms-red, #B91C1C); outline-offset: 2px; }"
+    },
+    {
+      "name": "Technical Status & Period Stamps",
+      "kind": "chip",
+      "refersTo": "stamp-type",
+      "description": "High-contrast 2px-radius JetBrains Mono taxonomy stamps encoding activity type, status, semester period, and OBR recognition.",
+      "html": "<div class=\"ds-stamp-group\"><span class=\"ds-stamp ds-stamp-type\">Projeto</span><span class=\"ds-stamp ds-stamp-active\">Em andamento</span><span class=\"ds-stamp ds-stamp-period\">2026/1</span><span class=\"ds-stamp ds-stamp-award\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"/><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"/><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/></svg><span>OBR / IFMS</span></span></div>",
+      "css": ".ds-stamp-group { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; } .ds-stamp { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.55rem; border-radius: var(--radius-xs, 2px); font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.75rem; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-stamp-type { background-color: var(--ifms-green-tint, #E2EFE8); color: var(--ifms-green-deep, #074229); border: 1px solid var(--ifms-green-border, #A8CBB8); } .ds-stamp-active { background-color: var(--status-active-bg, #DEF0E6); color: var(--status-active-ink, #074229); } .ds-stamp-period { background-color: var(--surface-muted, #E4ECE7); color: var(--ink-primary, #121916); border: 1px solid var(--surface-rule, #C5D2CA); } .ds-stamp-award { background-color: var(--award-bg, #F5E6C8); color: var(--award-ink, #6D3208); }"
+    },
+    {
+      "name": "Category Filter Pills",
+      "kind": "chip",
+      "refersTo": "filter-pill",
+      "description": "44px interactive filter triggers used to slice public laboratory activities by category.",
+      "html": "<div class=\"ds-filter-pills\" role=\"group\" aria-label=\"Filtrar atividades\"><a href=\"#todas\" class=\"ds-filter-pill ds-filter-pill-active\">Todas</a><a href=\"#projetos\" class=\"ds-filter-pill\">Projetos</a><a href=\"#oficinas\" class=\"ds-filter-pill\">Oficinas</a><a href=\"#estagios\" class=\"ds-filter-pill\">Estágios</a></div>",
+      "css": ".ds-filter-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; } .ds-filter-pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem; border: 1px solid var(--surface-rule-strong, #8B9E93); border-radius: var(--radius-sm, 4px); background-color: var(--surface-sheet, #FAFCFB); color: var(--ink-secondary, #3A4540); font-family: var(--font-display, 'Archivo', sans-serif); font-size: 0.875rem; font-weight: 700; text-decoration: none; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; } .ds-filter-pill:hover { background-color: var(--surface-hover, #E7EFEA); border-color: var(--ink-primary, #121916); color: var(--ink-primary, #121916); } .ds-filter-pill-active, .ds-filter-pill-active:hover { background-color: var(--ink-primary, #121916); border-color: var(--ink-primary, #121916); color: var(--ink-inverse, #FFFFFF); } .ds-filter-pill:focus-visible { outline: 2px solid var(--ifms-red, #B91C1C); outline-offset: 2px; }"
+    },
+    {
+      "name": "Drafting Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "44px text input with 1.5px Graphite Rule border, IFMS Forest focus shift, and bold Archivo label.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-form-label\" for=\"ds-email\">E-mail institucional</label><input class=\"ds-input\" id=\"ds-email\" type=\"email\" placeholder=\"usuario@ifms.edu.br\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; max-width: 360px; } .ds-form-label { font-family: var(--font-display, 'Archivo', sans-serif); font-weight: 700; font-size: 0.875rem; color: var(--ink-primary, #121916); margin-bottom: 0.4rem; } .ds-input { width: 100%; min-height: 44px; padding: 0.6rem 0.85rem; font-family: var(--font-body, 'Source Sans 3', sans-serif); font-size: 1rem; color: var(--ink-primary, #121916); background-color: var(--surface-sheet, #FAFCFB); border: 1.5px solid var(--surface-rule-strong, #8B9E93); border-radius: var(--radius-sm, 4px); caret-color: var(--ifms-green, #0B5D3B); transition: border-color 0.15s ease, background-color 0.15s ease; } .ds-input:hover { border-color: var(--ink-primary, #121916); } .ds-input:focus { border-color: var(--ifms-green, #0B5D3B); background-color: #FFFFFF; } .ds-input:focus-visible { outline: 2px solid var(--ifms-red, #B91C1C); outline-offset: 2px; }"
+    },
+    {
+      "name": "Top Drafting Navigation",
+      "kind": "nav",
+      "refersTo": "header-nav",
+      "description": "68px single-row sticky drafting bar with microcontroller brand mark, underlined active route, language selector, and crimson Gestão button.",
+      "html": "<nav class=\"ds-header\" aria-label=\"Navegação principal\"><a class=\"ds-brand\" href=\"#inicio\"><span class=\"ds-brand-mark\" aria-hidden=\"true\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"1\"/><path d=\"M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" fill=\"currentColor\" stroke=\"none\"/></svg></span><span><span class=\"ds-brand-title\">Portal da Robótica</span><span class=\"ds-brand-campus\">IFMS CG</span></span></a><ul class=\"ds-nav-list\"><li><a class=\"ds-nav-link ds-nav-active\" href=\"#inicio\" aria-current=\"page\">Início</a></li><li><a class=\"ds-nav-link\" href=\"#atividades\">Atividades</a></li><li><a class=\"ds-nav-link\" href=\"#conquistas\">Conquistas</a></li></ul><div class=\"ds-nav-actions\"><button class=\"ds-lang-btn\" type=\"button\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20\"/><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"/></svg><span>PT</span></button><a class=\"ds-nav-admin\" href=\"#login\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg><span>Gestão</span></a></div></nav>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; min-height: 68px; padding: 0.5rem 1.25rem; background-color: var(--surface-sheet, #FAFCFB); border-bottom: 1px solid var(--surface-rule, #C5D2CA); } .ds-brand { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--ink-primary, #121916); } .ds-brand:hover { color: var(--ifms-green, #0B5D3B); } .ds-brand-mark { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; background-color: var(--ifms-green, #0B5D3B); color: var(--ink-inverse, #FFFFFF); border-radius: var(--radius-sm, 4px); } .ds-brand-title { font-family: var(--font-display, 'Archivo', sans-serif); font-weight: 800; font-size: 1.0625rem; line-height: 1.15; letter-spacing: -0.025em; display: block; } .ds-brand-campus { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.72rem; font-weight: 600; color: var(--ifms-green-deep, #074229); background-color: var(--ifms-green-tint, #E2EFE8); border: 1px solid var(--ifms-green-border, #A8CBB8); padding: 0.08rem 0.45rem; border-radius: var(--radius-xs, 2px); display: inline-block; margin-top: 0.15rem; } .ds-nav-list { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; } .ds-nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 0.85rem; font-family: var(--font-display, 'Archivo', sans-serif); font-weight: 600; font-size: 0.9375rem; color: var(--ink-secondary, #3A4540); text-decoration: none; border-bottom: 2px solid transparent; transition: color 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-link:hover { color: var(--ink-primary, #121916); background-color: var(--surface-hover, #E7EFEA); } .ds-nav-active { color: var(--ifms-green-deep, #074229); font-weight: 700; border-bottom-color: var(--ifms-green, #0B5D3B); } .ds-nav-actions { display: flex; align-items: center; gap: 0.5rem; } .ds-lang-btn { min-height: 44px; padding: 0.5rem 0.75rem; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.8125rem; font-weight: 600; color: var(--ink-primary, #121916); background-color: var(--surface-sheet, #FAFCFB); border: 1px solid var(--surface-rule, #C5D2CA); border-radius: var(--radius-sm, 4px); display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; } .ds-lang-btn:hover { background-color: var(--surface-hover, #E7EFEA); border-color: var(--surface-rule-strong, #8B9E93); } .ds-nav-admin { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0.45rem 0.9rem; font-family: var(--font-display, 'Archivo', sans-serif); font-weight: 700; font-size: 0.875rem; color: var(--ink-inverse, #FFFFFF); background-color: var(--ifms-red, #B91C1C); border: 1.5px solid var(--ifms-red, #B91C1C); border-radius: var(--radius-sm, 4px); text-decoration: none; } .ds-nav-admin:hover { background-color: var(--ifms-red-deep, #8F1515); border-color: var(--ifms-red-deep, #8F1515); } .ds-brand:focus-visible, .ds-nav-link:focus-visible, .ds-lang-btn:focus-visible, .ds-nav-admin:focus-visible { outline: 2px solid var(--ifms-red, #B91C1C); outline-offset: 2px; }"
+    },
+    {
+      "name": "Project Specification Ledger Row",
+      "kind": "custom",
+      "refersTo": "ledger-row",
+      "description": "Signature 4-column hairline-ruled showcase row whose background tints on hover while filling the detail trigger and nudging its arrow 3px right.",
+      "html": "<div class=\"ds-ledger\"><article class=\"ds-ledger-row\"><div class=\"ds-ledger-index\">01</div><div><div class=\"ds-ledger-stamps\"><span class=\"ds-ledger-stamp-type\">Projeto</span><span class=\"ds-ledger-stamp-active\">Em andamento</span></div><h3 class=\"ds-ledger-title\"><a href=\"#detalhes\">Negrótica — Edital IFB</a></h3></div><div><p class=\"ds-ledger-desc\">Pesquisa e desenvolvimento de soluções em robótica educacional com foco em inclusão tecnológica no Campus Campo Grande.</p><div class=\"ds-ledger-periods\"><span class=\"ds-ledger-stamp-period\">2026/1</span><span class=\"ds-ledger-stamp-period\">2026/2</span></div></div><div><a class=\"ds-ledger-action\" href=\"#detalhes\"><span>Ver detalhes</span><svg class=\"ds-ledger-arrow\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></div></article></div>",
+      "css": ".ds-ledger { background-color: var(--surface-sheet, #FAFCFB); border: 1px solid var(--surface-rule, #C5D2CA); } .ds-ledger-row { display: grid; grid-template-columns: 56px minmax(0, 1.2fr) minmax(0, 1.4fr) auto; gap: 1rem 1.5rem; align-items: start; padding: 1.35rem 1.5rem; transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1); } .ds-ledger-row:hover { background-color: var(--surface-hover, #E7EFEA); } .ds-ledger-index { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.8125rem; font-weight: 700; color: var(--ink-muted, #505C56); font-variant-numeric: tabular-nums; padding-top: 0.15rem; } .ds-ledger-stamps, .ds-ledger-periods { display: flex; flex-wrap: wrap; gap: 0.4rem; } .ds-ledger-periods { margin-top: 0.65rem; } .ds-ledger-stamp-type, .ds-ledger-stamp-active, .ds-ledger-stamp-period { display: inline-flex; align-items: center; padding: 0.2rem 0.55rem; border-radius: var(--radius-xs, 2px); font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.75rem; font-weight: 700; line-height: 1.35; } .ds-ledger-stamp-type { background-color: var(--ifms-green-tint, #E2EFE8); color: var(--ifms-green-deep, #074229); border: 1px solid var(--ifms-green-border, #A8CBB8); } .ds-ledger-stamp-active { background-color: var(--status-active-bg, #DEF0E6); color: var(--status-active-ink, #074229); } .ds-ledger-stamp-period { background-color: var(--surface-muted, #E4ECE7); color: var(--ink-primary, #121916); border: 1px solid var(--surface-rule, #C5D2CA); } .ds-ledger-title { font-family: var(--font-display, 'Archivo', sans-serif); font-size: 1.1875rem; font-weight: 700; line-height: 1.25; margin: 0.45rem 0 0; } .ds-ledger-title a { color: var(--ink-primary, #121916); text-decoration: none; } .ds-ledger-title a:hover { color: var(--ifms-green-deep, #074229); text-decoration: underline; } .ds-ledger-desc { font-family: var(--font-body, 'Source Sans 3', sans-serif); font-size: 0.9375rem; line-height: 1.55; color: var(--ink-secondary, #3A4540); margin: 0; } .ds-ledger-action { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0.5rem 0.9rem; font-family: var(--font-display, 'Archivo', sans-serif); font-weight: 700; font-size: 0.875rem; color: var(--ifms-green-deep, #074229); background-color: transparent; border: 1px solid var(--surface-rule-strong, #8B9E93); border-radius: var(--radius-sm, 4px); text-decoration: none; white-space: nowrap; transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s cubic-bezier(0.16, 1, 0.3, 1); } .ds-ledger-arrow { transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-ledger-row:hover .ds-ledger-action { background-color: var(--ifms-green, #0B5D3B); border-color: var(--ifms-green, #0B5D3B); color: var(--ink-inverse, #FFFFFF); } .ds-ledger-row:hover .ds-ledger-arrow { transform: translateX(3px); } .ds-ledger-title a:focus-visible, .ds-ledger-action:focus-visible { outline: 2px solid var(--ifms-red, #B91C1C); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Technical Bench Ledger",
+    "overview": "The Portal da Robótica visual system translates the working atmosphere of a public Brazilian engineering laboratory into a calm, high-contrast digital drafting desk. Rather than suspending content inside floating cards or decorative gradients, every page anchors structural bands in committed institutional green and arranges live laboratory records—projects, semesters, students, and competition awards—inside crisp, hairline-ruled sheets and tabular ledgers.\n\nInformation density is deliberate and scannable under bright classroom lights and mobile screens alike. A mineral-botanical neutral palette tinted subtly toward IFMS green keeps long reading surfaces quiet and glare-free, while deep carbon ink, tight geometric display headings, and monospace technical stamps create immediate visual separation between narrative descriptions and verifiable metadata. Motion stays functional and crisp, easing along a fast exponential curve (`cubic-bezier(0.16, 1, 0.3, 1)`) and degrading cleanly to 100ms color and border shifts whenever reduced motion is requested.",
+    "keyCharacteristics": [
+      "Mineral-botanical paper and sheet surfaces (`#EFF3F0` and `#FAFCFB`) harmonized to IFMS Forest Green rather than sterile white or cool gray.",
+      "Full-bleed IFMS Forest structural bands framing the opening header and footer, paired with strict crimson scarcity for primary actions and management entry points.",
+      "Flat, hairline-ruled architecture built on 1px borders and 2px section-opener rules instead of elevated card shadows.",
+      "Three-voice self-hosted typography pairing `Archivo` display authority, `Source Sans 3` reading clarity, and tabular `JetBrains Mono` metadata.",
+      "WCAG 2.1 AA/AAA verified ink and status stamp contrast with generous 44px minimum interactive touch targets."
+    ],
+    "rules": [
+      {
+        "name": "The Botanical Paper Rule",
+        "body": "Every neutral surface carries a faint green-mineral undertone (`#EFF3F0` paper, `#FAFCFB` sheet, `#C5D2CA` rules) harmonized to IFMS Forest Green (`#0B5D3B`); never drop raw cool grays or pure `#FFFFFF` page canvases behind drafting sheets.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scarcity of Crimson Rule",
+        "body": "IFMS Crimson (`#B91C1C`) is reserved strictly for primary calls to action, coordinator management controls, live-record markers, destructive actions, and light-surface keyboard focus rings—never for section backgrounds or body copy.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Mono Rule",
+        "body": "Reserve `JetBrains Mono` with `font-variant-numeric: tabular-nums` for structured institutional metadata—semester stamps (`2026/1`), ledger indices (`01`), table headers, language codes, and dates—never for prose paragraphs.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Kicker Rule",
+        "body": "Section headings open directly beneath a 2px Carbon Ink top rule without decorative eyebrow labels or uppercase kickers stacked above the heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline-First Rule",
+        "body": "Structural surfaces, ledger rows, award plates, and specification sheets sit flat on the canvas, separated exclusively by 1px mineral rules (`#C5D2CA` / `#8B9E93`) and paper-to-sheet tonal shifts—drop shadows are forbidden on resting layout blocks and permitted solely on floating dropdown menus (`0 8px 24px rgba(18, 25, 22, 0.1)`).",
+        "section": "elevation"
+      },
+      {
+        "name": "The Tight-Machined Radius Rule",
+        "body": "Interactive controls and dossier plates cap at a `4px` radius (`2px` for micro stamps, `0px` for editorial plates, ledgers, and strips); pill shapes (`9999px`) and soft `12px`+ SaaS cards break the laboratory drafting geometry.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do build every page canvas on Drafting Paper (`#EFF3F0`) and place structured data blocks on Spec Sheet (`#FAFCFB`) separated by `1px` Hairline Rules (`#C5D2CA`) or Graphite Rules (`#8B9E93`).",
+      "Do enforce a `44px` minimum interactive height on primary buttons, navigation links, language controls, filter pills, and form inputs (`40px` minimum on compact secondary controls).",
+      "Do use `JetBrains Mono` with `font-variant-numeric: tabular-nums` for semester codes, indices, dates, language codes, and uppercase table headers.",
+      "Do pair every dark IFMS Forest (`#0B5D3B`) or Carbon Ink (`#121916`) section with Chalk Inverse (`#FFFFFF`) or Sage Inverse (`#DCF2E7`) text and white (`#FFFFFF`) `:focus-visible` outlines.",
+      "Do preserve instant `100ms` color and border transitions inside `@media (prefers-reduced-motion: reduce)` while removing spatial transforms (`translateX`).",
+      "Do render crisp inline SVGs for UI and emblem iconography rather than relying on external icon fonts in new component primitives."
+    ],
+    "donts": [
+      "Don't place drop shadows on cards, ledger rows, award plates, inputs, or section containers—shadows are permitted solely on floating dropdown menus (`0 8px 24px rgba(18, 25, 22, 0.1)`).",
+      "Don't round buttons, containers, or badges into pill shapes (`9999px`) or soft `12px`+ radii; stay within the `0px` / `2px` / `4px` / `6px` machined radius scale.",
+      "Don't use IFMS Crimson (`#B91C1C`) for large section backgrounds, passive borders, or decorative accents—keep it scarce for primary actions, management entry, live dots, errors, and light-surface focus rings.",
+      "Don't stack decorative eyebrows or uppercase kickers above section `<h2>` headings; anchor section headers directly to the `2px` Carbon Ink top rule.",
+      "Don't nest bordered cards inside other bordered cards; use horizontal hairline dividers and specification definition lists inside a single sheet.",
+      "Don't replace green-tinted mineral neutrals (`#EFF3F0`, `#C5D2CA`) with generic cool gray (`#F3F4F6`) or pure white (`#FFFFFF`) page backgrounds."
+    ]
+  }
+}
