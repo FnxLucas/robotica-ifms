@@ -102,7 +102,13 @@
                                          <li>
                                             <a class="dropdown-item py-2" href="${pageContext.request.contextPath}/admin/conquistas">
                                                <i class="fa-solid fa-trophy me-2 text-warning"></i>
-                                               <fmt:message key="nav.conquistas" />
+                                               <fmt:message key="nav.admin.conquistas" />
+                                            </a>
+                                         </li>
+                                         <li>
+                                            <a class="dropdown-item py-2" href="${pageContext.request.contextPath}/admin/relatorio-periodo">
+                                               <i class="fa-solid fa-file-lines me-2 text-secondary"></i>
+                                               <fmt:message key="nav.admin.relatorio" />
                                             </a>
                                          </li>
                                          <li><hr class="dropdown-divider"></li>
