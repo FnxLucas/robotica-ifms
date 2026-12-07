@@ -169,19 +169,12 @@
 						<textarea class="form-control-portal" id="descricao" name="descricao" rows="4" required><c:out value="${atividade.descricao}" /></textarea>
 					</div>
 
-					<!-- Modo de Demonstração de Transação JDBC Atômica (Commit / Rollback) -->
 					<c:if test="${modoEdicao}">
-						<div class="p-3 mb-4 rounded border" style="background-color: #FFFBEB; border-color: #FDE68A !important;">
-							<div class="form-check">
-								<input class="form-check-input" type="checkbox" id="simularFalha" name="simularFalha" value="true">
-								<label class="form-check-label fw-bold small" for="simularFalha" style="color: #92400E;">
-									<i class="fa-solid fa-flask me-1"></i>
-									<fmt:message key="admin.atividades.demo.titulo" />
-								</label>
-							</div>
-							<p class="small mb-0 mt-1" style="color: #78350F;">
-								<fmt:message key="admin.atividades.demo.descricao" />
-							</p>
+						<div class="form-check mb-4">
+							<input class="form-check-input" type="checkbox" id="simularFalha" name="simularFalha" value="true">
+							<label class="form-check-label" for="simularFalha">
+								<fmt:message key="admin.atividades.demo.titulo" />
+							</label>
 						</div>
 					</c:if>
 

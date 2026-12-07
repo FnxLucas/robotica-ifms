@@ -274,7 +274,7 @@ A edição de atividades (`AtividadeDAO.atualizar`) atualiza a tabela `atividade
 1. Faça login como coordenador ativo em http://localhost:8080/login.
 2. Acesse **Gestão → Gerenciar Atividades** (`/admin/atividades?acao=listar`) e clique em **Editar** em qualquer atividade.
 3. Altere o título/descrição e marque ou desmarque um período letivo (mantendo ao menos um selecionado).
-4. **Deixe desmarcada** a caixa *"Simular falha nos vínculos de período letivo (Demonstração de ROLLBACK JDBC)"* e salve.
+4. **Deixe desmarcada** a caixa *"Simular falha"* e salve.
 5. Verifique:
    - A aplicação exibe a mensagem de sucesso indicando **COMMIT atômico**.
    - Os dados da atividade e os períodos letivos aparecem atualizados na listagem.
@@ -284,7 +284,7 @@ A edição de atividades (`AtividadeDAO.atualizar`) atualiza a tabela `atividade
 
 1. Clique novamente em **Editar** na mesma atividade.
 2. Altere o **Título** (por exemplo, adicione ` [TESTE ROLLBACK]`) e modifique os **Períodos Letivos** selecionados.
-3. **Marque** a caixa *"Simular falha nos vínculos de período letivo (Demonstração de ROLLBACK JDBC)"* e clique em **Salvar**.
+3. **Marque** a caixa *"Simular falha"* e clique em **Salvar**.
 4. O DAO executa o `UPDATE atividade` e o `DELETE FROM atividade_periodo`, e então força uma violação de chave estrangeira inserindo `periodo_id = -1`, acionando `connection.rollback()`.
 5. Verifique:
    - A aplicação exibe a mensagem de alerta confirmando que o **ROLLBACK** foi executado.
