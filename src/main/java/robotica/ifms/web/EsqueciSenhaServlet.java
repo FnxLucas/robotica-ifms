@@ -104,7 +104,8 @@ public class EsqueciSenhaServlet extends HttpServlet {
 				TokenCriado token = tokenDAO.criarToken(perfil, usuarioId);
 				Locale locale = resolverLocale(request);
 				try {
-					emailService.enviarLinkRedefinicao(emailDestino, nomeUsuario, perfil, token.getTokenBruto(), locale);
+					emailService.enviarLinkRedefinicao(emailDestino, nomeUsuario, perfil, token.getTokenBruto(), locale,
+							request.getContextPath());
 				} catch (MessagingException e) {
 					LOGGER.log(Level.SEVERE, "Falha ao enviar e-mail de redefinicao de senha; invalidando token recem-criado.", e);
 					try {

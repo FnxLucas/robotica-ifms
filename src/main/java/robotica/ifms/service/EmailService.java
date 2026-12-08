@@ -31,7 +31,12 @@ public class EmailService {
 
 	public void enviarLinkRedefinicao(String destinatario, String nomeUsuario, String tipoUsuario,
 			String tokenBruto, Locale locale) throws MessagingException {
-		String link = construirLinkRedefinicao(tipoUsuario, tokenBruto);
+		enviarLinkRedefinicao(destinatario, nomeUsuario, tipoUsuario, tokenBruto, locale, "");
+	}
+
+	public void enviarLinkRedefinicao(String destinatario, String nomeUsuario, String tipoUsuario,
+			String tokenBruto, Locale locale, String contextPath) throws MessagingException {
+		String link = construirLinkRedefinicao(tipoUsuario, tokenBruto, contextPath);
 		Locale idioma = locale != null ? locale : new Locale("pt", "BR");
 
 		String assunto = i18nUtil.getMensagem(idioma, "redefinir.email.assunto");
@@ -45,7 +50,21 @@ public class EmailService {
 	}
 
 	public String construirLinkRedefinicao(String tipoUsuario, String tokenBruto) {
-		String baseUrl = obterConfig("APP_BASE_URL", DEFAULT_APP_BASE_URL).trim();
+		return construirLinkRedefinicao(tipoUsuario, tokenBruto, "");
+	}
+
+	public String construirLinkRedefinicao(String tipoUsuario, String tokenBruto, String contextPath) {
+		String configuredBaseUrl = obterConfig("APP_BASE_URL", null);
+		String baseUrl;
+		if (configuredBaseUrl != null && !configuredBaseUrl.isBlank()) {
+			baseUrl = configuredBaseUrl.trim();
+		} else {
+			String ctx = (contextPath != null && !contextPath.isBlank()) ? contextPath.trim() : "";
+			if (!ctx.isEmpty() && !ctx.startsWith("/")) {
+				ctx = "/" + ctx;
+			}
+			baseUrl = DEFAULT_APP_BASE_URL + ctx;
+		}
 		while (baseUrl.endsWith("/")) {
 			baseUrl = baseUrl.substring(0, baseUrl.length() - 1);
 		}
