@@ -49,13 +49,9 @@ createdb -U postgres -h localhost -p 5432 portal_robotica
 psql -U postgres -h localhost -p 5432 -d portal_robotica -f db/init.sql
 ```
 
-### Passo 2 — Instalar o driver JDBC do PostgreSQL no Tomcat 9.0
+### Passo 2 — Executar a aplicação
 
-Como o pool de conexões JNDI (`java:comp/env/jdbc/portalRobotica`) é gerenciado pelo próprio Tomcat 9, o driver JDBC do PostgreSQL **precisa estar em `$CATALINA_HOME/lib/`** (fora do `.war`):
-
-1. Copie `postgresql-42.7.4.jar` (disponível no Maven Central ou em `~/.m2/repository/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar` após baixar dependências com o Maven) para a pasta `lib/` do seu Apache Tomcat 9.0 (`%CATALINA_HOME%\lib\` no Windows ou `$CATALINA_HOME/lib/` no Linux/macOS).
-
-### Passo 3 — Executar a aplicação
+> O driver JDBC do PostgreSQL (`org.postgresql:postgresql:42.7.4`) já é empacotado automaticamente pelo Maven em `WEB-INF/lib` (não é necessário copiar manualmente o JAR para `$CATALINA_HOME/lib/`).
 
 #### Opção A — Pelo Eclipse IDE (com Apache Tomcat v9.0)
 
@@ -138,11 +134,7 @@ A aplicação utiliza `javax.sql.DataSource` gerenciado pelo container Tomcat 9,
 
 1. **[`src/main/webapp/META-INF/context.xml`](src/main/webapp/META-INF/context.xml)** — define o `<Resource name="jdbc/portalRobotica" ... />` apontando diretamente para `jdbc:postgresql://localhost:5432/portal_robotica` com usuário `postgres`, senha `postgresql`, `maxTotal="20"`, `maxIdle="10"` e `validationQuery="SELECT 1"`.
 2. **[`src/main/webapp/WEB-INF/web.xml`](src/main/webapp/WEB-INF/web.xml)** — declara a referência `<resource-ref>` para `jdbc/portalRobotica`.
-3. **[`pom.xml`](pom.xml)** — mantém o driver `org.postgresql:postgresql:42.7.4` com `<scope>provided</scope>` para não ser empacotado dentro do `.war`.
-
-### Pré-requisito obrigatório no Tomcat 9.0
-
-Copie o driver JDBC do PostgreSQL (`postgresql-42.7.4.jar`) para `$CATALINA_HOME/lib/` (ou `%CATALINA_HOME%\lib\` no Windows) antes de iniciar o servidor. Sem o JAR nessa pasta, o pool JNDI do Tomcat 9 não consegue instanciar `org.postgresql.Driver`.
+3. **[`pom.xml`](pom.xml)** — inclui o driver `org.postgresql:postgresql:42.7.4` no build (empacotado automaticamente em `WEB-INF/lib`), dispensando cópia manual para `$CATALINA_HOME/lib/`.
 
 Caso a outra máquina use porta, banco, usuário ou senha diferentes, ajuste os atributos `url`, `username` e `password` em [`src/main/webapp/META-INF/context.xml`](src/main/webapp/META-INF/context.xml).
 
