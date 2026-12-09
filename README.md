@@ -190,13 +190,31 @@ O serviço de e-mail (`EmailService.java`) utiliza **Jakarta Mail 2.1** com **Ec
 | `SMTP_PASSWORD` | *(vazio)* | Senha SMTP ou Senha de App (quando `SMTP_AUTH=true`) |
 | `APP_BASE_URL` | `http://localhost:8080` + `contextPath` | URL base usada para montar o link de redefinição (nunca usa o cabeçalho `Host`) |
 
-### Usando SMTP Externo (Gmail ou Mailtrap) no Tomcat 9 local
+### Usando SMTP Externo (Gmail) no Tomcat 9 local
 
-Consulte o modelo em [`.env.example`](.env.example) e defina as variáveis no sistema operacional, em `%CATALINA_HOME%\bin\setenv.bat` (`$CATALINA_HOME/bin/setenv.sh`) ou em **Open launch configuration → Arguments → VM arguments** no servidor Tomcat 9 do Eclipse:
+Para facilitar a avaliação, utilize as variáveis abaixo no sistema operacional, em `%CATALINA_HOME%\bin\setenv.bat` (`$CATALINA_HOME/bin/setenv.sh`) ou em **Open launch configuration → Arguments → VM arguments** no servidor Tomcat 9 do Eclipse:
+
+**Opção 1 — VM arguments (Eclipse / `CATALINA_OPTS`):**
 
 ```text
--DSMTP_HOST=smtp.gmail.com -DSMTP_PORT=587 -DSMTP_AUTH=true -DSMTP_STARTTLS=true -DSMTP_USER=seu.email@gmail.com -DSMTP_PASSWORD="xxxx xxxx xxxx xxxx" -DSMTP_FROM=seu.email@gmail.com
+-DSMTP_HOST=smtp.gmail.com -DSMTP_PORT=587 -DSMTP_AUTH=true -DSMTP_STARTTLS=true -DSMTP_SSL=false -DSMTP_USER=fenixpvp3@gmail.com -DSMTP_PASSWORD=jusrdwwramgglbwt -DSMTP_FROM=fenixpvp3@gmail.com -DAPP_BASE_URL=http://localhost:8080/robotica
 ```
+
+**Opção 2 — Variáveis de ambiente:**
+
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_AUTH=true
+SMTP_STARTTLS=true
+SMTP_SSL=false
+SMTP_USER=fenixpvp3@gmail.com
+SMTP_PASSWORD=jusrdwwramgglbwt
+SMTP_FROM=fenixpvp3@gmail.com
+APP_BASE_URL=http://localhost:8080/robotica
+```
+
+*(Caso a aplicação seja publicada como `ROOT.war` em vez de `/robotica`, ajuste `APP_BASE_URL` para `http://localhost:8080`.)*
 
 ### Testando com Mailpit local (sem Docker)
 
